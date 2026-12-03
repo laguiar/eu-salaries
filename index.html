@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>EU Salaries (2025) — Gross, Net &amp; Price-Adjusted Pay Across the EU-27</title>
+  <meta name="description" content="Comparison of 2025 Eurostat gross salaries, net take-home pay, and 2024 price-adjusted purchasing power across all 27 European Union member states.">
+  <link rel="icon" type="image/svg+xml" href="assets/flags/eu.svg">
+  <link rel="preload" href="data/eu-salaries.json" as="fetch" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="EU Salaries home">
+        <img class="brand-flag" src="assets/flags/eu.svg" alt="" width="24" height="16">
+        <span class="brand-name">EU Salaries</span>
+        <span class="brand-year">2025</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#ranking">Ranking</a>
+        <a href="#movers">Rank Shifts</a>
+        <a href="#landscape">Taxes &amp; Prices</a>
+        <a href="#sources">Sources</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" id="theme-toggle">
+        <span class="theme-option theme-option--to-dark">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+          <span class="sr-only">Switch to dark theme</span>
+        </span>
+        <span class="theme-option theme-option--to-light">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span class="sr-only">Switch to light theme</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="editorial-lead container" id="top">
+      <div class="lead-grid">
+        <div class="lead-copy">
+          <h1 id="main-content" tabindex="-1">Gross, Net, and Real Pay Across the EU</h1>
+          <p class="lead-summary" id="lead-summary">
+            Across the 27 EU member states, gross average pay spans a 4.5&times; gap between Luxembourg and Bulgaria. After income taxes, social contributions, and local living costs, that spread narrows to 1.7&times;.
+          </p>
+        </div>
+
+        <aside class="lead-ledger" aria-label="Salary spread summary">
+          <div class="ledger-row">
+            <span class="ledger-label">Gross spread</span>
+            <span class="ledger-value" id="ledger-gross-gap">4.5&times;</span>
+            <span class="ledger-detail" id="ledger-gross-ends">Luxembourg vs. Bulgaria</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-label">Net spread</span>
+            <span class="ledger-value" id="ledger-net-gap">4.0&times;</span>
+            <span class="ledger-detail" id="ledger-net-ends">Luxembourg vs. Romania</span>
+          </div>
+          <div class="ledger-row ledger-row--accent">
+            <span class="ledger-label">Price-adjusted spread</span>
+            <span class="ledger-value" id="ledger-adj-gap">1.7&times;</span>
+            <span class="ledger-detail" id="ledger-adj-ends">Luxembourg vs. Slovakia</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="controls-band">
+      <div class="container controls-inner">
+        <div class="control-group control-group--metrics">
+          <div class="control-group-header">
+            <span class="control-label" id="metrics-group-label">Series</span>
+            <span class="sort-indicator" id="sort-indicator" aria-live="polite">Ranked by Price-Adjusted Net</span>
+          </div>
+          <div class="metric-toggles" role="group" aria-labelledby="metrics-group-label">
+            <button type="button" class="metric-toggle metric-toggle--gross" data-metric="gross" aria-pressed="true">
+              <span class="swatch swatch--gross" aria-hidden="true"></span>
+              <span class="metric-toggle-text">Gross salary</span>
+              <svg class="check-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5"/>
+              </svg>
+            </button>
+            <button type="button" class="metric-toggle metric-toggle--net" data-metric="net" aria-pressed="true">
+              <span class="swatch swatch--net" aria-hidden="true"></span>
+              <span class="metric-toggle-text">Net salary</span>
+              <svg class="check-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5"/>
+              </svg>
+            </button>
+            <button type="button" class="metric-toggle metric-toggle--adjusted" data-metric="adjustedNet" aria-pressed="true">
+              <span class="swatch swatch--adjusted" aria-hidden="true"></span>
+              <span class="metric-toggle-text">Price-adjusted net</span>
+              <svg class="check-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group control-group--profile">
+          <label class="control-label" for="profile-select">Household</label>
+          <select id="profile-select" class="country-select">
+            <optgroup label="Single">
+              <option value="single_100" selected>Single, no kids &middot; 100% avg (baseline)</option>
+            </optgroup>
+            <optgroup label="Couple, no children">
+              <option value="couple_nch_100_100">Couple, no kids &middot; 2 earners (100% + 100%)</option>
+              <option value="couple_nch_100_33">Couple, no kids &middot; 2 earners (100% + 33%)</option>
+            </optgroup>
+            <optgroup label="Couple, 2 children">
+              <option value="couple_2ch_1earner">Couple + 2 kids &middot; 1 earner (100%)</option>
+              <option value="couple_2ch_2earners">Couple + 2 kids &middot; 2 earners (100% + 100%)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="control-group control-group--utility">
+          <div class="utility-pair">
+            <div>
+              <span class="control-label" id="period-group-label">Period</span>
+              <div class="segmented segmented--compact" role="group" aria-labelledby="period-group-label">
+                <button type="button" class="seg-btn" data-period="annual" aria-pressed="true">Annual</button>
+                <button type="button" class="seg-btn" data-period="monthly" aria-pressed="false">Monthly</button>
+              </div>
+            </div>
+
+            <div class="country-search-wrap">
+              <label class="control-label" for="country-select">Country</label>
+              <select id="country-select" class="country-select">
+                <option value="">All 27 EU countries</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="load-error" class="container load-error" role="alert" hidden></div>
+
+    <!-- Section 1: Hero Ranking Chart -->
+    <section class="chart-section container" id="ranking">
+      <div class="section-header">
+        <div class="section-title-block">
+          <h2 id="ranking-heading">EU-27 Salary Ranking</h2>
+          <p class="section-subtitle" id="ranking-subtitle">
+            2025 Eurostat earnings in euros, ranked by the furthest enabled stage. Select a country for its tax and price breakdown.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pinned Country Inspector -->
+      <div class="inspector-panel" id="country-inspector" aria-live="polite" hidden>
+        <div class="inspector-header">
+          <div class="inspector-identity">
+            <img id="inspector-flag" class="inspector-flag" src="assets/flags/eu.svg" alt="" width="36" height="24">
+            <div>
+              <h3 id="inspector-name">Luxembourg</h3>
+              <p class="inspector-meta" id="inspector-meta">Western Europe &middot; Price Level Index 150.7 (+50.7% vs. EU-27)</p>
+            </div>
+          </div>
+          <button type="button" class="inspector-close" id="inspector-close" aria-label="Close country breakdown">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 4l8 8M12 4l-8 8"/>
+            </svg>
+            <span>Clear</span>
+          </button>
+        </div>
+
+        <div class="inspector-waterfall" id="inspector-waterfall"></div>
+      </div>
+
+      <figure class="chart-figure">
+        <figcaption class="chart-note">
+          The active ranking metric sits at full weight; supporting series remain muted in the background. Price-adjusted net divides 2025 net pay by the 2024 price level index (EU-27&nbsp;=&nbsp;100).
+        </figcaption>
+        <div id="ranking-chart" class="chart-canvas"></div>
+      </figure>
+
+      <details class="data-table-disclosure">
+        <summary>View full 27-country table</summary>
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption id="data-table-caption">EU-27 average salaries (2025) and price levels (2024)</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="num">Rank</th>
+                <th scope="col">Country</th>
+                <th scope="col" class="num">Gross</th>
+                <th scope="col" class="num">Net</th>
+                <th scope="col" class="num">Price Index</th>
+                <th scope="col" class="num">Price-Adjusted Net</th>
+                <th scope="col" class="num">Deduction</th>
+              </tr>
+            </thead>
+            <tbody id="data-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- Section 2: Rank Shifts & Movers -->
+    <section class="chart-section container" id="movers">
+      <div class="section-header">
+        <div class="section-title-block">
+          <h2 id="movers-heading">Rank Shifts</h2>
+          <p class="section-subtitle" id="movers-subtitle">
+            Change in country position after taxes and national price levels.
+          </p>
+        </div>
+
+        <div class="segmented segmented--compact" role="group" aria-label="Rank shift view">
+          <button type="button" class="seg-btn" data-movers-mode="diverging" aria-pressed="true">Net &rarr; Adjusted</button>
+          <button type="button" class="seg-btn" data-movers-mode="slope" aria-pressed="false">3-Stage Slope</button>
+        </div>
+      </div>
+
+      <figure class="chart-figure">
+        <div id="movers-chart" class="chart-canvas"></div>
+      </figure>
+    </section>
+
+    <!-- Section 3: Tax Wedge vs. Cost of Living Landscape -->
+    <section class="chart-section container" id="landscape">
+      <div class="section-header">
+        <div class="section-title-block">
+          <h2 id="landscape-heading">Taxes and Living Costs</h2>
+          <p class="section-subtitle" id="landscape-subtitle">
+            2024 national price levels (EU-27&nbsp;=&nbsp;100) plotted against effective deductions or nominal net pay.
+          </p>
+        </div>
+
+        <div class="segmented segmented--compact" role="group" aria-label="Scatter chart axes">
+          <button type="button" class="seg-btn" data-landscape-mode="deduction" aria-pressed="true">Deductions vs. Prices</button>
+          <button type="button" class="seg-btn" data-landscape-mode="purchasing" aria-pressed="false">Net Pay vs. Prices</button>
+        </div>
+      </div>
+
+      <figure class="chart-figure">
+        <div id="landscape-chart" class="chart-canvas"></div>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="sources">
+    <div class="container footer-inner">
+      <div class="footer-heading-row">
+        <h2>Data Sources, Methodology &amp; Disclaimers</h2>
+      </div>
+
+      <ol class="footnotes-list">
+        <li>
+          <strong>Salaries (Year 2025):</strong> Official Eurostat dataset
+          <a href="https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=en" target="_blank" rel="noopener"><code>earn_nt_net</code></a>
+          (<em>Annual net earnings</em>, released 10 November 2026, currency: EUR). The default baseline corresponds to a single person without children earning 100% of the average wage (<code>P1_NCH_AW100</code>). Additional household views include Eurostat&rsquo;s two-earner couples without children (<code>CPL_NCH_AW100_100</code> at 100%+100% and <code>CPL_NCH_AW100_33</code> at 100%+33%) and couples with two children (<code>CPL_CH2_AW100</code> one-earner and <code>CPL_CH2_AW100_100</code> two-earner), incorporating statutory income tax rules, employee social security contributions, and family cash allowances (<code>FAM</code>) where applicable.
+        </li>
+        <li>
+          <strong>Price Levels (Year 2024 Disclaimer):</strong> Official Eurostat dataset
+          <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table?lang=en" target="_blank" rel="noopener"><code>prc_ppp_ind</code></a>
+          (indicator <code>PLI_EU27_2020</code>, category <code>A01</code> &mdash; <em>Actual individual consumption</em>, EU-27&nbsp;=&nbsp;100). Covers household food, housing and rent, electricity, gas, water, transport, health, education, and services weighted by national consumption. <strong>Year mismatch note:</strong> 2025 price level indices have not yet been published by Eurostat, so 2025 earnings are adjusted using the latest official 2024 price level indices.
+        </li>
+        <li>
+          <strong>Formulas &amp; Definitions:</strong> Price-adjusted net salary is calculated as
+          <code>Adjusted Net = Net &divide; (PLI<sub>A01</sub> / 100)</code>, expressing purchasing power in EU-27 average-price euros. Effective deduction rate is <code>(Gross &minus; Net) &divide; Gross &times; 100</code> (in family profiles, statutory family allowances offset income tax and social security, lowering the net deduction rate). Monthly figures divide annual Eurostat figures by 12.
+        </li>
+        <li>
+          <strong>Flags &amp; Open-Source Credits:</strong> Official national SVG flags for all 27 EU member states and the European Union are in the <strong>Public Domain</strong>, sourced from Wikimedia Commons via
+          <a href="https://github.com/hampusborgos/country-flags" target="_blank" rel="noopener"><code>hampusborgos/country-flags</code></a>
+          and bundled locally (Eurostat&rsquo;s code <code>EL</code> for Greece is mapped to ISO 3166-1 <code>gr</code>). Charts are built with <a href="https://d3js.org/" target="_blank" rel="noopener">D3.js v7</a> (BSD-3-Clause).
+        </li>
+      </ol>
+
+      <div class="footer-colophon">
+        <span>Data snapshot generated from official Eurostat REST APIs (<span id="footer-generated-at">2025 salaries &middot; 2024 price levels</span>).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared floating tooltip for all charts -->
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+
+  <script src="assets/vendor/d3.v7.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

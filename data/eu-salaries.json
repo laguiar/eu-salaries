@@ -1,0 +1,2851 @@
+{
+  "meta": {
+    "title": "Average Salaries Across All 27 EU Countries",
+    "generatedAt": "2026-12-03T20:47:43Z",
+    "sources": {
+      "salaries": {
+        "provider": "Eurostat",
+        "dataset": "earn_nt_net",
+        "title": "Annual net earnings",
+        "year": 2025,
+        "updated": "2026-11-10T11:00:00+0100",
+        "currency": "EUR",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_net/default/table?lang=en"
+      },
+      "priceLevels": {
+        "provider": "Eurostat",
+        "dataset": "prc_ppp_ind",
+        "title": "Purchasing power parities (PPPs), price level indices and real expenditures for ESA 2010 aggregates",
+        "year": 2024,
+        "updated": "2025-07-10T11:00:00+0200",
+        "indicator": "PLI_EU27_2020",
+        "category": "A01",
+        "categoryLabel": "Actual individual consumption (EU-27 = 100)",
+        "note": "2025 price level indices have not yet been published by Eurostat; 2024 is the latest official release.",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind/default/table?lang=en"
+      }
+    },
+    "methodology": {
+      "priceAdjustmentFormula": "adjustedNet = net / (priceLevelIndex / 100)",
+      "priceBasketSummary": "Covers household actual individual consumption: food, housing and rent, electricity, gas and water, transport, health, education, and services, weighted by national consumption.",
+      "rankingPriority": [
+        "adjustedNet",
+        "net",
+        "gross"
+      ]
+    },
+    "profiles": [
+      {
+        "id": "single_100",
+        "ecase": "P1_NCH_AW100",
+        "group": "Single",
+        "label": "Single, no children (100% avg wage)",
+        "shortLabel": "Single (baseline)",
+        "hasChildren": false,
+        "description": "Single person without children earning 100% of the average wage (baseline).",
+        "isDefault": true
+      },
+      {
+        "id": "couple_nch_100_100",
+        "ecase": "CPL_NCH_AW100_100",
+        "group": "Couple, no children",
+        "label": "Couple, no children (2 earners: 100% + 100%)",
+        "shortLabel": "Couple, no kids (100% + 100%)",
+        "hasChildren": false,
+        "description": "Two-earner couple without children where both partners earn 100% of the average wage.",
+        "isDefault": false
+      },
+      {
+        "id": "couple_nch_100_33",
+        "ecase": "CPL_NCH_AW100_33",
+        "group": "Couple, no children",
+        "label": "Couple, no children (2 earners: 100% + 33%)",
+        "shortLabel": "Couple, no kids (100% + 33%)",
+        "hasChildren": false,
+        "description": "Two-earner couple without children where one partner earns 100% and the other 33% of the average wage.",
+        "isDefault": false
+      },
+      {
+        "id": "couple_2ch_1earner",
+        "ecase": "CPL_CH2_AW100",
+        "group": "Couple, 2 children",
+        "label": "Couple, 2 children (1 earner: 100%)",
+        "shortLabel": "Couple + 2 kids (1 earner)",
+        "hasChildren": true,
+        "description": "One-earner couple with two children earning 100% of the average wage, including statutory family allowances.",
+        "isDefault": false
+      },
+      {
+        "id": "couple_2ch_2earners",
+        "ecase": "CPL_CH2_AW100_100",
+        "group": "Couple, 2 children",
+        "label": "Couple, 2 children (2 earners: 100% + 100%)",
+        "shortLabel": "Couple + 2 kids (2 earners)",
+        "hasChildren": true,
+        "description": "Two-earner couple with two children where both partners earn 100% of the average wage, including family allowances.",
+        "isDefault": false
+      }
+    ]
+  },
+  "euAverage": {
+    "code": "EU27_2020",
+    "iso2": "eu",
+    "name": "EU-27 Average",
+    "flag": "assets/flags/eu.svg",
+    "priceLevelIndex": 100.0,
+    "profiles": {
+      "single_100": {
+        "gross": 43657.98,
+        "net": 29953.62,
+        "adjustedNet": 29953.62,
+        "incomeTax": 7327.57,
+        "socialSecurity": 6396.33,
+        "familyAllowances": 0.0,
+        "effectiveDeductionPct": 31.4,
+        "takeHomePct": 68.6
+      },
+      "couple_nch_100_100": {
+        "gross": 87315.96,
+        "net": 59903.12,
+        "adjustedNet": 59903.12,
+        "incomeTax": 14687.61,
+        "socialSecurity": 12783.9,
+        "familyAllowances": 0.0,
+        "effectiveDeductionPct": 31.4,
+        "takeHomePct": 68.6
+      },
+      "couple_nch_100_33": {
+        "gross": 58065.12,
+        "net": 42541.35,
+        "adjustedNet": 42541.35,
+        "incomeTax": 7271.68,
+        "socialSecurity": 8332.01,
+        "familyAllowances": 0.0,
+        "effectiveDeductionPct": 26.7,
+        "takeHomePct": 73.3
+      },
+      "couple_2ch_1earner": {
+        "gross": 43657.98,
+        "net": 36908.24,
+        "adjustedNet": 36908.24,
+        "incomeTax": 5022.42,
+        "socialSecurity": 6377.24,
+        "familyAllowances": 3525.6,
+        "effectiveDeductionPct": 15.5,
+        "takeHomePct": 84.5
+      },
+      "couple_2ch_2earners": {
+        "gross": 87315.96,
+        "net": 64604.77,
+        "adjustedNet": 64604.77,
+        "incomeTax": 13624.13,
+        "socialSecurity": 12461.59,
+        "familyAllowances": 3195.05,
+        "effectiveDeductionPct": 26.0,
+        "takeHomePct": 74.0
+      }
+    }
+  },
+  "countries": [
+    {
+      "code": "LU",
+      "iso2": "lu",
+      "name": "Luxembourg",
+      "region": "Western",
+      "flag": "assets/flags/lu.svg",
+      "priceLevelIndex": 150.7,
+      "profiles": {
+        "single_100": {
+          "gross": 83760.0,
+          "net": 55876.57,
+          "adjustedNet": 37078.02,
+          "incomeTax": 17568.87,
+          "socialSecurity": 10314.56,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 33.3,
+          "takeHomePct": 66.7,
+          "ranks": {
+            "gross": 1,
+            "net": 1,
+            "adjustedNet": 1
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_nch_100_100": {
+          "gross": 167520.0,
+          "net": 113630.99,
+          "adjustedNet": 75402.12,
+          "incomeTax": 33259.88,
+          "socialSecurity": 20629.13,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 32.2,
+          "takeHomePct": 67.8,
+          "ranks": {
+            "gross": 1,
+            "net": 1,
+            "adjustedNet": 1
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_nch_100_33": {
+          "gross": 111400.8,
+          "net": 86503.82,
+          "adjustedNet": 57401.34,
+          "incomeTax": 11254.69,
+          "socialSecurity": 13642.29,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.3,
+          "takeHomePct": 77.7,
+          "ranks": {
+            "gross": 1,
+            "net": 1,
+            "adjustedNet": 1
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_1earner": {
+          "gross": 83760.0,
+          "net": 80253.55,
+          "adjustedNet": 53253.85,
+          "incomeTax": 7292.05,
+          "socialSecurity": 10314.56,
+          "familyAllowances": 7770.16,
+          "effectiveDeductionPct": 4.2,
+          "takeHomePct": 95.8,
+          "ranks": {
+            "gross": 1,
+            "net": 1,
+            "adjustedNet": 1
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_2earners": {
+          "gross": 167520.0,
+          "net": 121401.15,
+          "adjustedNet": 80558.16,
+          "incomeTax": 33259.88,
+          "socialSecurity": 20629.13,
+          "familyAllowances": 7770.16,
+          "effectiveDeductionPct": 27.5,
+          "takeHomePct": 72.5,
+          "ranks": {
+            "gross": 1,
+            "net": 1,
+            "adjustedNet": 1
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 0
+        }
+      }
+    },
+    {
+      "code": "AT",
+      "iso2": "at",
+      "name": "Austria",
+      "region": "Western",
+      "flag": "assets/flags/at.svg",
+      "priceLevelIndex": 119.7,
+      "profiles": {
+        "single_100": {
+          "gross": 62628.0,
+          "net": 42346.93,
+          "adjustedNet": 35377.55,
+          "incomeTax": 9053.66,
+          "socialSecurity": 11227.41,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 32.4,
+          "takeHomePct": 67.6,
+          "ranks": {
+            "gross": 3,
+            "net": 4,
+            "adjustedNet": 2
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_nch_100_100": {
+          "gross": 125256.0,
+          "net": 84693.85,
+          "adjustedNet": 70755.1,
+          "incomeTax": 18107.32,
+          "socialSecurity": 22454.82,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 32.4,
+          "takeHomePct": 67.6,
+          "ranks": {
+            "gross": 3,
+            "net": 4,
+            "adjustedNet": 2
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_nch_100_33": {
+          "gross": 83295.24,
+          "net": 60849.97,
+          "adjustedNet": 50835.4,
+          "incomeTax": 8122.49,
+          "socialSecurity": 14322.77,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 26.9,
+          "takeHomePct": 73.1,
+          "ranks": {
+            "gross": 3,
+            "net": 4,
+            "adjustedNet": 2
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 62628.0,
+          "net": 52741.33,
+          "adjustedNet": 44061.26,
+          "incomeTax": 4240.66,
+          "socialSecurity": 11227.41,
+          "familyAllowances": 5581.4,
+          "effectiveDeductionPct": 15.8,
+          "takeHomePct": 84.2,
+          "ranks": {
+            "gross": 3,
+            "net": 4,
+            "adjustedNet": 3
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_2earners": {
+          "gross": 125256.0,
+          "net": 94275.25,
+          "adjustedNet": 78759.61,
+          "incomeTax": 14107.32,
+          "socialSecurity": 22454.82,
+          "familyAllowances": 5581.4,
+          "effectiveDeductionPct": 24.7,
+          "takeHomePct": 75.3,
+          "ranks": {
+            "gross": 3,
+            "net": 4,
+            "adjustedNet": 2
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 1
+        }
+      }
+    },
+    {
+      "code": "NL",
+      "iso2": "nl",
+      "name": "Netherlands",
+      "region": "Western",
+      "flag": "assets/flags/nl.svg",
+      "priceLevelIndex": 121.0,
+      "profiles": {
+        "single_100": {
+          "gross": 60636.0,
+          "net": 40793.43,
+          "adjustedNet": 33713.58,
+          "incomeTax": 9126.83,
+          "socialSecurity": 10715.73,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 32.7,
+          "takeHomePct": 67.3,
+          "ranks": {
+            "gross": 5,
+            "net": 5,
+            "adjustedNet": 3
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_nch_100_100": {
+          "gross": 121272.0,
+          "net": 81586.87,
+          "adjustedNet": 67427.17,
+          "incomeTax": 18253.66,
+          "socialSecurity": 21431.47,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 32.7,
+          "takeHomePct": 67.3,
+          "ranks": {
+            "gross": 5,
+            "net": 5,
+            "adjustedNet": 3
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_nch_100_33": {
+          "gross": 80645.88,
+          "net": 57979.24,
+          "adjustedNet": 47916.73,
+          "incomeTax": 9299.15,
+          "socialSecurity": 13367.5,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 28.1,
+          "takeHomePct": 71.9,
+          "ranks": {
+            "gross": 5,
+            "net": 5,
+            "adjustedNet": 6
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_1earner": {
+          "gross": 60636.0,
+          "net": 44998.28,
+          "adjustedNet": 37188.66,
+          "incomeTax": 9126.83,
+          "socialSecurity": 12620.73,
+          "familyAllowances": 6109.85,
+          "effectiveDeductionPct": 25.8,
+          "takeHomePct": 74.2,
+          "ranks": {
+            "gross": 5,
+            "net": 7,
+            "adjustedNet": 8
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -3
+        },
+        "couple_2ch_2earners": {
+          "gross": 121272.0,
+          "net": 87109.94,
+          "adjustedNet": 71991.69,
+          "incomeTax": 17572.62,
+          "socialSecurity": 19126.58,
+          "familyAllowances": 2537.14,
+          "effectiveDeductionPct": 28.2,
+          "takeHomePct": 71.8,
+          "ranks": {
+            "gross": 5,
+            "net": 5,
+            "adjustedNet": 4
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        }
+      }
+    },
+    {
+      "code": "DE",
+      "iso2": "de",
+      "name": "Germany",
+      "region": "Western",
+      "flag": "assets/flags/de.svg",
+      "priceLevelIndex": 109.1,
+      "profiles": {
+        "single_100": {
+          "gross": 58008.0,
+          "net": 36534.77,
+          "adjustedNet": 33487.42,
+          "incomeTax": 8972.5,
+          "socialSecurity": 12500.72,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 37.0,
+          "takeHomePct": 63.0,
+          "ranks": {
+            "gross": 7,
+            "net": 8,
+            "adjustedNet": 4
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 4,
+          "rankShiftGrossToAdjusted": 3
+        },
+        "couple_nch_100_100": {
+          "gross": 116016.0,
+          "net": 73069.54,
+          "adjustedNet": 66974.83,
+          "incomeTax": 17945.01,
+          "socialSecurity": 25001.45,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 37.0,
+          "takeHomePct": 63.0,
+          "ranks": {
+            "gross": 7,
+            "net": 9,
+            "adjustedNet": 4
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 5,
+          "rankShiftGrossToAdjusted": 3
+        },
+        "couple_nch_100_33": {
+          "gross": 77150.64,
+          "net": 52477.59,
+          "adjustedNet": 48100.45,
+          "incomeTax": 8450.14,
+          "socialSecurity": 16222.92,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 32.0,
+          "takeHomePct": 68.0,
+          "ranks": {
+            "gross": 7,
+            "net": 9,
+            "adjustedNet": 5
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 4,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_2ch_1earner": {
+          "gross": 58008.0,
+          "net": 48420.4,
+          "adjustedNet": 44381.67,
+          "incomeTax": 4680.25,
+          "socialSecurity": 12007.66,
+          "familyAllowances": 6315.0,
+          "effectiveDeductionPct": 16.5,
+          "takeHomePct": 83.5,
+          "ranks": {
+            "gross": 7,
+            "net": 6,
+            "adjustedNet": 2
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 4,
+          "rankShiftGrossToAdjusted": 5
+        },
+        "couple_2ch_2earners": {
+          "gross": 116016.0,
+          "net": 81448.73,
+          "adjustedNet": 74655.11,
+          "incomeTax": 16671.96,
+          "socialSecurity": 24015.31,
+          "familyAllowances": 6120.0,
+          "effectiveDeductionPct": 29.8,
+          "takeHomePct": 70.2,
+          "ranks": {
+            "gross": 7,
+            "net": 6,
+            "adjustedNet": 3
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 3,
+          "rankShiftGrossToAdjusted": 4
+        }
+      }
+    },
+    {
+      "code": "IE",
+      "iso2": "ie",
+      "name": "Ireland",
+      "region": "Western",
+      "flag": "assets/flags/ie.svg",
+      "priceLevelIndex": 141.2,
+      "profiles": {
+        "single_100": {
+          "gross": 61716.0,
+          "net": 47026.77,
+          "adjustedNet": 33305.08,
+          "incomeTax": 12283.87,
+          "socialSecurity": 2530.36,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.8,
+          "takeHomePct": 76.2,
+          "ranks": {
+            "gross": 4,
+            "net": 2,
+            "adjustedNet": 5
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_nch_100_100": {
+          "gross": 123432.0,
+          "net": 93928.55,
+          "adjustedNet": 66521.64,
+          "incomeTax": 24567.74,
+          "socialSecurity": 5060.71,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.9,
+          "takeHomePct": 76.1,
+          "ranks": {
+            "gross": 4,
+            "net": 2,
+            "adjustedNet": 5
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_nch_100_33": {
+          "gross": 82082.28,
+          "net": 69348.19,
+          "adjustedNet": 49113.45,
+          "incomeTax": 9784.27,
+          "socialSecurity": 3074.82,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 15.5,
+          "takeHomePct": 84.5,
+          "ranks": {
+            "gross": 4,
+            "net": 2,
+            "adjustedNet": 3
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 61716.0,
+          "net": 54316.0,
+          "adjustedNet": 38467.42,
+          "incomeTax": 8483.87,
+          "socialSecurity": 2530.36,
+          "familyAllowances": 3489.23,
+          "effectiveDeductionPct": 12.0,
+          "takeHomePct": 88.0,
+          "ranks": {
+            "gross": 4,
+            "net": 2,
+            "adjustedNet": 5
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_2earners": {
+          "gross": 123432.0,
+          "net": 97417.78,
+          "adjustedNet": 68992.76,
+          "incomeTax": 24567.74,
+          "socialSecurity": 5060.71,
+          "familyAllowances": 3489.23,
+          "effectiveDeductionPct": 21.1,
+          "takeHomePct": 78.9,
+          "ranks": {
+            "gross": 4,
+            "net": 2,
+            "adjustedNet": 5
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -1
+        }
+      }
+    },
+    {
+      "code": "DK",
+      "iso2": "dk",
+      "name": "Denmark",
+      "region": "Northern",
+      "flag": "assets/flags/dk.svg",
+      "priceLevelIndex": 142.8,
+      "profiles": {
+        "single_100": {
+          "gross": 71610.26,
+          "net": 45429.63,
+          "adjustedNet": 31813.47,
+          "incomeTax": 26021.45,
+          "socialSecurity": 159.18,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 36.6,
+          "takeHomePct": 63.4,
+          "ranks": {
+            "gross": 2,
+            "net": 3,
+            "adjustedNet": 6
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_nch_100_100": {
+          "gross": 143220.52,
+          "net": 90859.26,
+          "adjustedNet": 63626.93,
+          "incomeTax": 52042.9,
+          "socialSecurity": 318.35,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 36.6,
+          "takeHomePct": 63.4,
+          "ranks": {
+            "gross": 2,
+            "net": 3,
+            "adjustedNet": 6
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_nch_100_33": {
+          "gross": 95241.64,
+          "net": 62202.55,
+          "adjustedNet": 43559.21,
+          "incomeTax": 32720.74,
+          "socialSecurity": 318.35,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 34.7,
+          "takeHomePct": 65.3,
+          "ranks": {
+            "gross": 2,
+            "net": 3,
+            "adjustedNet": 7
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -4,
+          "rankShiftGrossToAdjusted": -5
+        },
+        "couple_2ch_1earner": {
+          "gross": 71610.26,
+          "net": 54166.84,
+          "adjustedNet": 37931.96,
+          "incomeTax": 23395.61,
+          "socialSecurity": 159.18,
+          "familyAllowances": 4492.32,
+          "effectiveDeductionPct": 24.4,
+          "takeHomePct": 75.6,
+          "ranks": {
+            "gross": 2,
+            "net": 3,
+            "adjustedNet": 7
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -4,
+          "rankShiftGrossToAdjusted": -5
+        },
+        "couple_2ch_2earners": {
+          "gross": 143220.52,
+          "net": 95351.59,
+          "adjustedNet": 66772.82,
+          "incomeTax": 52042.9,
+          "socialSecurity": 318.35,
+          "familyAllowances": 4492.32,
+          "effectiveDeductionPct": 33.4,
+          "takeHomePct": 66.6,
+          "ranks": {
+            "gross": 2,
+            "net": 3,
+            "adjustedNet": 6
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -4
+        }
+      }
+    },
+    {
+      "code": "SE",
+      "iso2": "se",
+      "name": "Sweden",
+      "region": "Northern",
+      "flag": "assets/flags/se.svg",
+      "priceLevelIndex": 123.0,
+      "profiles": {
+        "single_100": {
+          "gross": 50559.99,
+          "net": 38949.55,
+          "adjustedNet": 31666.3,
+          "incomeTax": 8068.16,
+          "socialSecurity": 3542.29,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.0,
+          "takeHomePct": 77.0,
+          "ranks": {
+            "gross": 9,
+            "net": 6,
+            "adjustedNet": 7
+          },
+          "rankShiftGrossToNet": 3,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_nch_100_100": {
+          "gross": 101119.98,
+          "net": 77899.09,
+          "adjustedNet": 63332.59,
+          "incomeTax": 16136.31,
+          "socialSecurity": 7084.57,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.0,
+          "takeHomePct": 77.0,
+          "ranks": {
+            "gross": 9,
+            "net": 6,
+            "adjustedNet": 7
+          },
+          "rankShiftGrossToNet": 3,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_nch_100_33": {
+          "gross": 67244.78,
+          "net": 53312.93,
+          "adjustedNet": 43343.85,
+          "incomeTax": 9223.87,
+          "socialSecurity": 4707.99,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 20.7,
+          "takeHomePct": 79.3,
+          "ranks": {
+            "gross": 9,
+            "net": 8,
+            "adjustedNet": 8
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 50559.99,
+          "net": 41823.13,
+          "adjustedNet": 34002.54,
+          "incomeTax": 8068.16,
+          "socialSecurity": 3542.29,
+          "familyAllowances": 2873.59,
+          "effectiveDeductionPct": 17.3,
+          "takeHomePct": 82.7,
+          "ranks": {
+            "gross": 9,
+            "net": 8,
+            "adjustedNet": 11
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_2ch_2earners": {
+          "gross": 101119.98,
+          "net": 80772.68,
+          "adjustedNet": 65668.85,
+          "incomeTax": 16136.31,
+          "socialSecurity": 7084.57,
+          "familyAllowances": 2873.59,
+          "effectiveDeductionPct": 20.1,
+          "takeHomePct": 79.9,
+          "ranks": {
+            "gross": 9,
+            "net": 7,
+            "adjustedNet": 8
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 1
+        }
+      }
+    },
+    {
+      "code": "BE",
+      "iso2": "be",
+      "name": "Belgium",
+      "region": "Western",
+      "flag": "assets/flags/be.svg",
+      "priceLevelIndex": 118.7,
+      "profiles": {
+        "single_100": {
+          "gross": 59544.0,
+          "net": 36414.44,
+          "adjustedNet": 30677.71,
+          "incomeTax": 14802.92,
+          "socialSecurity": 8326.64,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 38.8,
+          "takeHomePct": 61.2,
+          "ranks": {
+            "gross": 6,
+            "net": 9,
+            "adjustedNet": 8
+          },
+          "rankShiftGrossToNet": -3,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_nch_100_100": {
+          "gross": 119088.0,
+          "net": 73186.35,
+          "adjustedNet": 61656.57,
+          "incomeTax": 29605.83,
+          "socialSecurity": 16295.82,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 38.5,
+          "takeHomePct": 61.5,
+          "ranks": {
+            "gross": 6,
+            "net": 8,
+            "adjustedNet": 8
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_nch_100_33": {
+          "gross": 79193.52,
+          "net": 57454.58,
+          "adjustedNet": 48403.18,
+          "incomeTax": 13331.89,
+          "socialSecurity": 8407.05,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.5,
+          "takeHomePct": 72.5,
+          "ranks": {
+            "gross": 6,
+            "net": 6,
+            "adjustedNet": 4
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_2ch_1earner": {
+          "gross": 59544.0,
+          "net": 48965.86,
+          "adjustedNet": 41251.78,
+          "incomeTax": 7485.32,
+          "socialSecurity": 8228.24,
+          "familyAllowances": 5135.41,
+          "effectiveDeductionPct": 17.8,
+          "takeHomePct": 82.2,
+          "ranks": {
+            "gross": 6,
+            "net": 5,
+            "adjustedNet": 4
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_2ch_2earners": {
+          "gross": 119088.0,
+          "net": 79166.45,
+          "adjustedNet": 66694.57,
+          "incomeTax": 28014.98,
+          "socialSecurity": 16295.82,
+          "familyAllowances": 4389.25,
+          "effectiveDeductionPct": 33.5,
+          "takeHomePct": 66.5,
+          "ranks": {
+            "gross": 6,
+            "net": 8,
+            "adjustedNet": 7
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": -1
+        }
+      }
+    },
+    {
+      "code": "FR",
+      "iso2": "fr",
+      "name": "France",
+      "region": "Western",
+      "flag": "assets/flags/fr.svg",
+      "priceLevelIndex": 107.9,
+      "profiles": {
+        "single_100": {
+          "gross": 44400.0,
+          "net": 32346.04,
+          "adjustedNet": 29977.79,
+          "incomeTax": 6970.16,
+          "socialSecurity": 5083.8,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.1,
+          "takeHomePct": 72.9,
+          "ranks": {
+            "gross": 10,
+            "net": 10,
+            "adjustedNet": 9
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_nch_100_100": {
+          "gross": 88800.0,
+          "net": 64692.08,
+          "adjustedNet": 59955.59,
+          "incomeTax": 13940.32,
+          "socialSecurity": 10167.6,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.1,
+          "takeHomePct": 72.9,
+          "ranks": {
+            "gross": 10,
+            "net": 10,
+            "adjustedNet": 9
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_nch_100_33": {
+          "gross": 59052.0,
+          "net": 45252.57,
+          "adjustedNet": 41939.36,
+          "incomeTax": 7037.98,
+          "socialSecurity": 6761.45,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.4,
+          "takeHomePct": 76.6,
+          "ranks": {
+            "gross": 10,
+            "net": 10,
+            "adjustedNet": 11
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_1earner": {
+          "gross": 44400.0,
+          "net": 39569.83,
+          "adjustedNet": 36672.69,
+          "incomeTax": 4240.54,
+          "socialSecurity": 5083.8,
+          "familyAllowances": 1821.72,
+          "effectiveDeductionPct": 10.9,
+          "takeHomePct": 89.1,
+          "ranks": {
+            "gross": 10,
+            "net": 10,
+            "adjustedNet": 9
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_2earners": {
+          "gross": 88800.0,
+          "net": 68770.21,
+          "adjustedNet": 63735.13,
+          "incomeTax": 11683.91,
+          "socialSecurity": 10167.6,
+          "familyAllowances": 1821.72,
+          "effectiveDeductionPct": 22.6,
+          "takeHomePct": 77.4,
+          "ranks": {
+            "gross": 10,
+            "net": 10,
+            "adjustedNet": 9
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        }
+      }
+    },
+    {
+      "code": "ES",
+      "iso2": "es",
+      "name": "Spain",
+      "region": "Southern",
+      "flag": "assets/flags/es.svg",
+      "priceLevelIndex": 90.7,
+      "profiles": {
+        "single_100": {
+          "gross": 35076.0,
+          "net": 27040.72,
+          "adjustedNet": 29813.36,
+          "incomeTax": 5807.95,
+          "socialSecurity": 2227.33,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.9,
+          "takeHomePct": 77.1,
+          "ranks": {
+            "gross": 13,
+            "net": 13,
+            "adjustedNet": 10
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 3,
+          "rankShiftGrossToAdjusted": 3
+        },
+        "couple_nch_100_100": {
+          "gross": 70152.0,
+          "net": 53957.35,
+          "adjustedNet": 59489.91,
+          "incomeTax": 11740.0,
+          "socialSecurity": 4454.65,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.1,
+          "takeHomePct": 76.9,
+          "ranks": {
+            "gross": 13,
+            "net": 13,
+            "adjustedNet": 11
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_nch_100_33": {
+          "gross": 46651.08,
+          "net": 37563.33,
+          "adjustedNet": 41414.92,
+          "incomeTax": 5807.95,
+          "socialSecurity": 3279.8,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 19.5,
+          "takeHomePct": 80.5,
+          "ranks": {
+            "gross": 13,
+            "net": 13,
+            "adjustedNet": 12
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 35076.0,
+          "net": 30345.37,
+          "adjustedNet": 33456.86,
+          "incomeTax": 4159.3,
+          "socialSecurity": 2227.33,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 13.5,
+          "takeHomePct": 86.5,
+          "ranks": {
+            "gross": 13,
+            "net": 13,
+            "adjustedNet": 13
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_2earners": {
+          "gross": 70152.0,
+          "net": 54660.8,
+          "adjustedNet": 60265.49,
+          "incomeTax": 11036.55,
+          "socialSecurity": 4454.65,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.1,
+          "takeHomePct": 77.9,
+          "ranks": {
+            "gross": 13,
+            "net": 13,
+            "adjustedNet": 13
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 0
+        }
+      }
+    },
+    {
+      "code": "CY",
+      "iso2": "cy",
+      "name": "Cyprus",
+      "region": "Southern",
+      "flag": "assets/flags/cy.svg",
+      "priceLevelIndex": 95.1,
+      "profiles": {
+        "single_100": {
+          "gross": 34692.0,
+          "net": 28339.82,
+          "adjustedNet": 29800.02,
+          "incomeTax": 2379.94,
+          "socialSecurity": 3972.23,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 18.3,
+          "takeHomePct": 81.7,
+          "ranks": {
+            "gross": 14,
+            "net": 11,
+            "adjustedNet": 11
+          },
+          "rankShiftGrossToNet": 3,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 3
+        },
+        "couple_nch_100_100": {
+          "gross": 69384.0,
+          "net": 56679.65,
+          "adjustedNet": 59600.05,
+          "incomeTax": 4759.88,
+          "socialSecurity": 7944.47,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 18.3,
+          "takeHomePct": 81.7,
+          "ranks": {
+            "gross": 14,
+            "net": 11,
+            "adjustedNet": 10
+          },
+          "rankShiftGrossToNet": 3,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 4
+        },
+        "couple_nch_100_33": {
+          "gross": 46140.36,
+          "net": 38477.35,
+          "adjustedNet": 40459.88,
+          "incomeTax": 2379.94,
+          "socialSecurity": 5283.07,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 16.6,
+          "takeHomePct": 83.4,
+          "ranks": {
+            "gross": 14,
+            "net": 12,
+            "adjustedNet": 13
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 34692.0,
+          "net": 29649.86,
+          "adjustedNet": 31177.56,
+          "incomeTax": 2379.94,
+          "socialSecurity": 3972.23,
+          "familyAllowances": 1310.04,
+          "effectiveDeductionPct": 14.5,
+          "takeHomePct": 85.5,
+          "ranks": {
+            "gross": 14,
+            "net": 14,
+            "adjustedNet": 15
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_2earners": {
+          "gross": 69384.0,
+          "net": 56679.65,
+          "adjustedNet": 59600.05,
+          "incomeTax": 4759.88,
+          "socialSecurity": 7944.47,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 18.3,
+          "takeHomePct": 81.7,
+          "ranks": {
+            "gross": 14,
+            "net": 12,
+            "adjustedNet": 14
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": 0
+        }
+      }
+    },
+    {
+      "code": "FI",
+      "iso2": "fi",
+      "name": "Finland",
+      "region": "Northern",
+      "flag": "assets/flags/fi.svg",
+      "priceLevelIndex": 127.2,
+      "profiles": {
+        "single_100": {
+          "gross": 54528.0,
+          "net": 37689.65,
+          "adjustedNet": 29630.23,
+          "incomeTax": 12159.85,
+          "socialSecurity": 4678.5,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 30.9,
+          "takeHomePct": 69.1,
+          "ranks": {
+            "gross": 8,
+            "net": 7,
+            "adjustedNet": 12
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -5,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_nch_100_100": {
+          "gross": 109056.0,
+          "net": 75379.3,
+          "adjustedNet": 59260.46,
+          "incomeTax": 24319.7,
+          "socialSecurity": 9357.0,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 30.9,
+          "takeHomePct": 69.1,
+          "ranks": {
+            "gross": 8,
+            "net": 7,
+            "adjustedNet": 12
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -5,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_nch_100_33": {
+          "gross": 72522.24,
+          "net": 54087.63,
+          "adjustedNet": 42521.72,
+          "incomeTax": 12212.21,
+          "socialSecurity": 6222.41,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 25.4,
+          "takeHomePct": 74.6,
+          "ranks": {
+            "gross": 8,
+            "net": 7,
+            "adjustedNet": 9
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_1earner": {
+          "gross": 54528.0,
+          "net": 40186.29,
+          "adjustedNet": 31593.0,
+          "incomeTax": 12059.85,
+          "socialSecurity": 4678.5,
+          "familyAllowances": 2396.64,
+          "effectiveDeductionPct": 26.3,
+          "takeHomePct": 73.7,
+          "ranks": {
+            "gross": 8,
+            "net": 9,
+            "adjustedNet": 14
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -5,
+          "rankShiftGrossToAdjusted": -6
+        },
+        "couple_2ch_2earners": {
+          "gross": 109056.0,
+          "net": 77975.94,
+          "adjustedNet": 61301.84,
+          "incomeTax": 24119.7,
+          "socialSecurity": 9357.0,
+          "familyAllowances": 2396.64,
+          "effectiveDeductionPct": 28.5,
+          "takeHomePct": 71.5,
+          "ranks": {
+            "gross": 8,
+            "net": 9,
+            "adjustedNet": 12
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -4
+        }
+      }
+    },
+    {
+      "code": "IT",
+      "iso2": "it",
+      "name": "Italy",
+      "region": "Southern",
+      "flag": "assets/flags/it.svg",
+      "priceLevelIndex": 98.1,
+      "profiles": {
+        "single_100": {
+          "gross": 40056.0,
+          "net": 27787.67,
+          "adjustedNet": 28325.86,
+          "incomeTax": 8634.91,
+          "socialSecurity": 3801.31,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 30.6,
+          "takeHomePct": 69.4,
+          "ranks": {
+            "gross": 11,
+            "net": 12,
+            "adjustedNet": 13
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_nch_100_100": {
+          "gross": 80112.0,
+          "net": 55775.34,
+          "adjustedNet": 56855.6,
+          "incomeTax": 17269.83,
+          "socialSecurity": 7602.63,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 30.4,
+          "takeHomePct": 69.6,
+          "ranks": {
+            "gross": 11,
+            "net": 12,
+            "adjustedNet": 13
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_nch_100_33": {
+          "gross": 53274.48,
+          "net": 41216.49,
+          "adjustedNet": 42014.77,
+          "incomeTax": 7738.04,
+          "socialSecurity": 5055.75,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.6,
+          "takeHomePct": 77.4,
+          "ranks": {
+            "gross": 11,
+            "net": 11,
+            "adjustedNet": 10
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 40056.0,
+          "net": 35065.37,
+          "adjustedNet": 35744.52,
+          "incomeTax": 7944.91,
+          "socialSecurity": 3801.31,
+          "familyAllowances": 4824.0,
+          "effectiveDeductionPct": 12.5,
+          "takeHomePct": 87.5,
+          "ranks": {
+            "gross": 11,
+            "net": 11,
+            "adjustedNet": 10
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_2earners": {
+          "gross": 80112.0,
+          "net": 61623.68,
+          "adjustedNet": 62817.21,
+          "incomeTax": 17269.83,
+          "socialSecurity": 7602.63,
+          "familyAllowances": 4912.53,
+          "effectiveDeductionPct": 23.1,
+          "takeHomePct": 76.9,
+          "ranks": {
+            "gross": 11,
+            "net": 11,
+            "adjustedNet": 10
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        }
+      }
+    },
+    {
+      "code": "PL",
+      "iso2": "pl",
+      "name": "Poland",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/pl.svg",
+      "priceLevelIndex": 70.2,
+      "profiles": {
+        "single_100": {
+          "gross": 26628.3,
+          "net": 19086.3,
+          "adjustedNet": 27188.46,
+          "incomeTax": 3891.26,
+          "socialSecurity": 3650.74,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 28.3,
+          "takeHomePct": 71.7,
+          "ranks": {
+            "gross": 21,
+            "net": 21,
+            "adjustedNet": 14
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 7,
+          "rankShiftGrossToAdjusted": 7
+        },
+        "couple_nch_100_100": {
+          "gross": 53256.6,
+          "net": 38172.6,
+          "adjustedNet": 54376.92,
+          "incomeTax": 7782.52,
+          "socialSecurity": 7301.48,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 28.3,
+          "takeHomePct": 71.7,
+          "ranks": {
+            "gross": 21,
+            "net": 21,
+            "adjustedNet": 14
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 7,
+          "rankShiftGrossToAdjusted": 7
+        },
+        "couple_nch_100_33": {
+          "gross": 35415.64,
+          "net": 26010.58,
+          "adjustedNet": 37052.11,
+          "incomeTax": 4549.58,
+          "socialSecurity": 4855.48,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 26.6,
+          "takeHomePct": 73.4,
+          "ranks": {
+            "gross": 21,
+            "net": 22,
+            "adjustedNet": 16
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 6,
+          "rankShiftGrossToAdjusted": 5
+        },
+        "couple_2ch_1earner": {
+          "gross": 26628.3,
+          "net": 26700.84,
+          "adjustedNet": 38035.38,
+          "incomeTax": 2517.56,
+          "socialSecurity": 3650.74,
+          "familyAllowances": 4528.62,
+          "effectiveDeductionPct": -0.3,
+          "takeHomePct": 100.3,
+          "ranks": {
+            "gross": 21,
+            "net": 16,
+            "adjustedNet": 6
+          },
+          "rankShiftGrossToNet": 5,
+          "rankShiftNetToAdjusted": 10,
+          "rankShiftGrossToAdjusted": 15
+        },
+        "couple_2ch_2earners": {
+          "gross": 53256.6,
+          "net": 43296.57,
+          "adjustedNet": 61676.03,
+          "incomeTax": 7257.93,
+          "socialSecurity": 7301.48,
+          "familyAllowances": 4528.62,
+          "effectiveDeductionPct": 18.7,
+          "takeHomePct": 81.3,
+          "ranks": {
+            "gross": 21,
+            "net": 20,
+            "adjustedNet": 11
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 9,
+          "rankShiftGrossToAdjusted": 10
+        }
+      }
+    },
+    {
+      "code": "MT",
+      "iso2": "mt",
+      "name": "Malta",
+      "region": "Southern",
+      "flag": "assets/flags/mt.svg",
+      "priceLevelIndex": 93.1,
+      "profiles": {
+        "single_100": {
+          "gross": 32868.0,
+          "net": 25272.86,
+          "adjustedNet": 27145.93,
+          "incomeTax": 4757.0,
+          "socialSecurity": 2838.14,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.1,
+          "takeHomePct": 76.9,
+          "ranks": {
+            "gross": 15,
+            "net": 14,
+            "adjustedNet": 15
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_nch_100_100": {
+          "gross": 65736.0,
+          "net": 50425.73,
+          "adjustedNet": 54162.98,
+          "incomeTax": 9634.0,
+          "socialSecurity": 5676.27,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.3,
+          "takeHomePct": 76.7,
+          "ranks": {
+            "gross": 15,
+            "net": 14,
+            "adjustedNet": 15
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_nch_100_33": {
+          "gross": 43714.44,
+          "net": 35039.66,
+          "adjustedNet": 37636.58,
+          "incomeTax": 4752.0,
+          "socialSecurity": 3922.78,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 19.8,
+          "takeHomePct": 80.2,
+          "ranks": {
+            "gross": 15,
+            "net": 14,
+            "adjustedNet": 14
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 32868.0,
+          "net": 31178.46,
+          "adjustedNet": 33489.22,
+          "incomeTax": 3557.0,
+          "socialSecurity": 2838.14,
+          "familyAllowances": 3460.0,
+          "effectiveDeductionPct": 5.1,
+          "takeHomePct": 94.9,
+          "ranks": {
+            "gross": 15,
+            "net": 12,
+            "adjustedNet": 12
+          },
+          "rankShiftGrossToNet": 3,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 3
+        },
+        "couple_2ch_2earners": {
+          "gross": 65736.0,
+          "net": 54485.73,
+          "adjustedNet": 58523.88,
+          "incomeTax": 9034.0,
+          "socialSecurity": 5676.27,
+          "familyAllowances": 3460.0,
+          "effectiveDeductionPct": 17.1,
+          "takeHomePct": 82.9,
+          "ranks": {
+            "gross": 15,
+            "net": 14,
+            "adjustedNet": 15
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 0
+        }
+      }
+    },
+    {
+      "code": "SI",
+      "iso2": "si",
+      "name": "Slovenia",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/si.svg",
+      "priceLevelIndex": 91.0,
+      "profiles": {
+        "single_100": {
+          "gross": 38964.0,
+          "net": 24278.77,
+          "adjustedNet": 26679.97,
+          "incomeTax": 5437.64,
+          "socialSecurity": 9247.58,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 37.7,
+          "takeHomePct": 62.3,
+          "ranks": {
+            "gross": 12,
+            "net": 15,
+            "adjustedNet": 16
+          },
+          "rankShiftGrossToNet": -3,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_nch_100_100": {
+          "gross": 77928.0,
+          "net": 48557.55,
+          "adjustedNet": 53359.95,
+          "incomeTax": 10875.28,
+          "socialSecurity": 18495.17,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 37.7,
+          "takeHomePct": 62.3,
+          "ranks": {
+            "gross": 12,
+            "net": 15,
+            "adjustedNet": 16
+          },
+          "rankShiftGrossToNet": -3,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_nch_100_33": {
+          "gross": 51822.12,
+          "net": 33776.28,
+          "adjustedNet": 37116.79,
+          "incomeTax": 5437.64,
+          "socialSecurity": 12608.2,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 34.8,
+          "takeHomePct": 65.2,
+          "ranks": {
+            "gross": 12,
+            "net": 15,
+            "adjustedNet": 15
+          },
+          "rankShiftGrossToNet": -3,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": -3
+        },
+        "couple_2ch_1earner": {
+          "gross": 38964.0,
+          "net": 27840.33,
+          "adjustedNet": 30593.77,
+          "incomeTax": 3159.49,
+          "socialSecurity": 9689.3,
+          "familyAllowances": 1571.4,
+          "effectiveDeductionPct": 28.5,
+          "takeHomePct": 71.5,
+          "ranks": {
+            "gross": 12,
+            "net": 15,
+            "adjustedNet": 16
+          },
+          "rankShiftGrossToNet": -3,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_2ch_2earners": {
+          "gross": 77928.0,
+          "net": 50902.1,
+          "adjustedNet": 55936.37,
+          "incomeTax": 9335.09,
+          "socialSecurity": 18495.17,
+          "familyAllowances": 804.36,
+          "effectiveDeductionPct": 34.7,
+          "takeHomePct": 65.3,
+          "ranks": {
+            "gross": 12,
+            "net": 15,
+            "adjustedNet": 16
+          },
+          "rankShiftGrossToNet": -3,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -4
+        }
+      }
+    },
+    {
+      "code": "CZ",
+      "iso2": "cz",
+      "name": "Czechia",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/cz.svg",
+      "priceLevelIndex": 80.2,
+      "profiles": {
+        "single_100": {
+          "gross": 26773.49,
+          "net": 20900.93,
+          "adjustedNet": 26061.01,
+          "incomeTax": 2766.83,
+          "socialSecurity": 3105.73,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 21.9,
+          "takeHomePct": 78.1,
+          "ranks": {
+            "gross": 20,
+            "net": 19,
+            "adjustedNet": 17
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 3
+        },
+        "couple_nch_100_100": {
+          "gross": 53546.99,
+          "net": 41801.87,
+          "adjustedNet": 52122.03,
+          "incomeTax": 5533.67,
+          "socialSecurity": 6211.45,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 21.9,
+          "takeHomePct": 78.1,
+          "ranks": {
+            "gross": 20,
+            "net": 19,
+            "adjustedNet": 17
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 3
+        },
+        "couple_nch_100_33": {
+          "gross": 35608.75,
+          "net": 28463.08,
+          "adjustedNet": 35490.12,
+          "incomeTax": 2842.93,
+          "socialSecurity": 4302.73,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 20.1,
+          "takeHomePct": 79.9,
+          "ranks": {
+            "gross": 20,
+            "net": 19,
+            "adjustedNet": 18
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_2ch_1earner": {
+          "gross": 26773.49,
+          "net": 23781.85,
+          "adjustedNet": 29653.18,
+          "incomeTax": 1246.91,
+          "socialSecurity": 3105.73,
+          "familyAllowances": 1360.99,
+          "effectiveDeductionPct": 11.2,
+          "takeHomePct": 88.8,
+          "ranks": {
+            "gross": 20,
+            "net": 19,
+            "adjustedNet": 19
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_2earners": {
+          "gross": 53546.99,
+          "net": 43321.8,
+          "adjustedNet": 54017.21,
+          "incomeTax": 4013.74,
+          "socialSecurity": 6211.45,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 19.1,
+          "takeHomePct": 80.9,
+          "ranks": {
+            "gross": 20,
+            "net": 19,
+            "adjustedNet": 17
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 3
+        }
+      }
+    },
+    {
+      "code": "EL",
+      "iso2": "gr",
+      "name": "Greece",
+      "region": "Southern",
+      "flag": "assets/flags/gr.svg",
+      "priceLevelIndex": 83.0,
+      "profiles": {
+        "single_100": {
+          "gross": 29652.0,
+          "net": 21498.27,
+          "adjustedNet": 25901.53,
+          "incomeTax": 4189.26,
+          "socialSecurity": 3964.47,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.5,
+          "takeHomePct": 72.5,
+          "ranks": {
+            "gross": 17,
+            "net": 17,
+            "adjustedNet": 18
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_nch_100_100": {
+          "gross": 59304.0,
+          "net": 42996.54,
+          "adjustedNet": 51803.06,
+          "incomeTax": 8378.52,
+          "socialSecurity": 7928.94,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.5,
+          "takeHomePct": 72.5,
+          "ranks": {
+            "gross": 17,
+            "net": 17,
+            "adjustedNet": 18
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_nch_100_33": {
+          "gross": 39437.16,
+          "net": 29975.15,
+          "adjustedNet": 36114.64,
+          "incomeTax": 4189.26,
+          "socialSecurity": 5272.75,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 24.0,
+          "takeHomePct": 76.0,
+          "ranks": {
+            "gross": 17,
+            "net": 18,
+            "adjustedNet": 17
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_1earner": {
+          "gross": 29652.0,
+          "net": 23413.27,
+          "adjustedNet": 28208.76,
+          "incomeTax": 3846.26,
+          "socialSecurity": 3964.47,
+          "familyAllowances": 672.0,
+          "effectiveDeductionPct": 21.0,
+          "takeHomePct": 79.0,
+          "ranks": {
+            "gross": 17,
+            "net": 21,
+            "adjustedNet": 20
+          },
+          "rankShiftGrossToNet": -4,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": -3
+        },
+        "couple_2ch_2earners": {
+          "gross": 59304.0,
+          "net": 44582.54,
+          "adjustedNet": 53713.9,
+          "incomeTax": 7692.52,
+          "socialSecurity": 7928.94,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 24.8,
+          "takeHomePct": 75.2,
+          "ranks": {
+            "gross": 17,
+            "net": 17,
+            "adjustedNet": 18
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -1
+        }
+      }
+    },
+    {
+      "code": "BG",
+      "iso2": "bg",
+      "name": "Bulgaria",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/bg.svg",
+      "priceLevelIndex": 56.9,
+      "profiles": {
+        "single_100": {
+          "gross": 18621.54,
+          "net": 14449.94,
+          "adjustedNet": 25395.33,
+          "incomeTax": 1605.55,
+          "socialSecurity": 2566.05,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.4,
+          "takeHomePct": 77.6,
+          "ranks": {
+            "gross": 27,
+            "net": 26,
+            "adjustedNet": 19
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 7,
+          "rankShiftGrossToAdjusted": 8
+        },
+        "couple_nch_100_100": {
+          "gross": 37243.07,
+          "net": 28899.88,
+          "adjustedNet": 50790.65,
+          "incomeTax": 3211.1,
+          "socialSecurity": 5132.1,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.4,
+          "takeHomePct": 77.6,
+          "ranks": {
+            "gross": 27,
+            "net": 26,
+            "adjustedNet": 19
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 7,
+          "rankShiftGrossToAdjusted": 8
+        },
+        "couple_nch_100_33": {
+          "gross": 24766.64,
+          "net": 19218.42,
+          "adjustedNet": 33775.78,
+          "incomeTax": 2135.38,
+          "socialSecurity": 3412.84,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.4,
+          "takeHomePct": 77.6,
+          "ranks": {
+            "gross": 27,
+            "net": 26,
+            "adjustedNet": 22
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 4,
+          "rankShiftGrossToAdjusted": 5
+        },
+        "couple_2ch_1earner": {
+          "gross": 18621.54,
+          "net": 15891.8,
+          "adjustedNet": 27929.35,
+          "incomeTax": 991.99,
+          "socialSecurity": 2566.05,
+          "familyAllowances": 828.31,
+          "effectiveDeductionPct": 14.7,
+          "takeHomePct": 85.3,
+          "ranks": {
+            "gross": 27,
+            "net": 26,
+            "adjustedNet": 23
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 3,
+          "rankShiftGrossToAdjusted": 4
+        },
+        "couple_2ch_2earners": {
+          "gross": 37243.07,
+          "net": 29666.83,
+          "adjustedNet": 52138.54,
+          "incomeTax": 2597.54,
+          "socialSecurity": 5132.1,
+          "familyAllowances": 153.39,
+          "effectiveDeductionPct": 20.3,
+          "takeHomePct": 79.7,
+          "ranks": {
+            "gross": 27,
+            "net": 26,
+            "adjustedNet": 21
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 5,
+          "rankShiftGrossToAdjusted": 6
+        }
+      }
+    },
+    {
+      "code": "PT",
+      "iso2": "pt",
+      "name": "Portugal",
+      "region": "Southern",
+      "flag": "assets/flags/pt.svg",
+      "priceLevelIndex": 85.0,
+      "profiles": {
+        "single_100": {
+          "gross": 27768.0,
+          "net": 21449.05,
+          "adjustedNet": 25234.18,
+          "incomeTax": 3264.47,
+          "socialSecurity": 3054.48,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 22.8,
+          "takeHomePct": 77.2,
+          "ranks": {
+            "gross": 19,
+            "net": 18,
+            "adjustedNet": 20
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_nch_100_100": {
+          "gross": 55536.0,
+          "net": 42015.05,
+          "adjustedNet": 49429.47,
+          "incomeTax": 7411.99,
+          "socialSecurity": 6108.96,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 24.3,
+          "takeHomePct": 75.7,
+          "ranks": {
+            "gross": 19,
+            "net": 18,
+            "adjustedNet": 20
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_nch_100_33": {
+          "gross": 36931.44,
+          "net": 29976.42,
+          "adjustedNet": 35266.38,
+          "incomeTax": 2892.56,
+          "socialSecurity": 4062.46,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 18.8,
+          "takeHomePct": 81.2,
+          "ranks": {
+            "gross": 19,
+            "net": 17,
+            "adjustedNet": 19
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_1earner": {
+          "gross": 27768.0,
+          "net": 25675.0,
+          "adjustedNet": 30205.88,
+          "incomeTax": 373.28,
+          "socialSecurity": 3054.48,
+          "familyAllowances": 1334.76,
+          "effectiveDeductionPct": 7.5,
+          "takeHomePct": 92.5,
+          "ranks": {
+            "gross": 19,
+            "net": 17,
+            "adjustedNet": 18
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_2earners": {
+          "gross": 55536.0,
+          "net": 43515.05,
+          "adjustedNet": 51194.18,
+          "incomeTax": 5911.99,
+          "socialSecurity": 6108.96,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 21.6,
+          "takeHomePct": 78.4,
+          "ranks": {
+            "gross": 19,
+            "net": 18,
+            "adjustedNet": 22
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -4,
+          "rankShiftGrossToAdjusted": -3
+        }
+      }
+    },
+    {
+      "code": "LV",
+      "iso2": "lv",
+      "name": "Latvia",
+      "region": "Northern",
+      "flag": "assets/flags/lv.svg",
+      "priceLevelIndex": 77.2,
+      "profiles": {
+        "single_100": {
+          "gross": 26208.0,
+          "net": 19035.44,
+          "adjustedNet": 24657.31,
+          "incomeTax": 4420.72,
+          "socialSecurity": 2751.84,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.4,
+          "takeHomePct": 72.6,
+          "ranks": {
+            "gross": 22,
+            "net": 22,
+            "adjustedNet": 21
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_nch_100_100": {
+          "gross": 52416.0,
+          "net": 38070.88,
+          "adjustedNet": 49314.61,
+          "incomeTax": 8841.44,
+          "socialSecurity": 5503.68,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.4,
+          "takeHomePct": 72.6,
+          "ranks": {
+            "gross": 22,
+            "net": 22,
+            "adjustedNet": 21
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_nch_100_33": {
+          "gross": 34856.64,
+          "net": 26362.74,
+          "adjustedNet": 34148.63,
+          "incomeTax": 4833.96,
+          "socialSecurity": 3659.95,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 24.4,
+          "takeHomePct": 75.6,
+          "ranks": {
+            "gross": 22,
+            "net": 21,
+            "adjustedNet": 21
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_1earner": {
+          "gross": 26208.0,
+          "net": 21765.44,
+          "adjustedNet": 28193.58,
+          "incomeTax": 2890.72,
+          "socialSecurity": 2751.84,
+          "familyAllowances": 1200.0,
+          "effectiveDeductionPct": 17.0,
+          "takeHomePct": 83.0,
+          "ranks": {
+            "gross": 22,
+            "net": 23,
+            "adjustedNet": 21
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_2earners": {
+          "gross": 52416.0,
+          "net": 40800.88,
+          "adjustedNet": 52850.88,
+          "incomeTax": 7311.44,
+          "socialSecurity": 5503.68,
+          "familyAllowances": 1200.0,
+          "effectiveDeductionPct": 22.2,
+          "takeHomePct": 77.8,
+          "ranks": {
+            "gross": 22,
+            "net": 22,
+            "adjustedNet": 19
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": 3,
+          "rankShiftGrossToAdjusted": 3
+        }
+      }
+    },
+    {
+      "code": "LT",
+      "iso2": "lt",
+      "name": "Lithuania",
+      "region": "Northern",
+      "flag": "assets/flags/lt.svg",
+      "priceLevelIndex": 78.2,
+      "profiles": {
+        "single_100": {
+          "gross": 31380.0,
+          "net": 19092.56,
+          "adjustedNet": 24415.04,
+          "incomeTax": 6168.34,
+          "socialSecurity": 6119.1,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 39.2,
+          "takeHomePct": 60.8,
+          "ranks": {
+            "gross": 16,
+            "net": 20,
+            "adjustedNet": 22
+          },
+          "rankShiftGrossToNet": -4,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": -6
+        },
+        "couple_nch_100_100": {
+          "gross": 62760.0,
+          "net": 38185.13,
+          "adjustedNet": 48830.09,
+          "incomeTax": 12336.67,
+          "socialSecurity": 12238.2,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 39.2,
+          "takeHomePct": 60.8,
+          "ranks": {
+            "gross": 16,
+            "net": 20,
+            "adjustedNet": 22
+          },
+          "rankShiftGrossToNet": -4,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": -6
+        },
+        "couple_nch_100_33": {
+          "gross": 41735.4,
+          "net": 27150.38,
+          "adjustedNet": 34719.16,
+          "incomeTax": 6446.62,
+          "socialSecurity": 8138.4,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 34.9,
+          "takeHomePct": 65.1,
+          "ranks": {
+            "gross": 16,
+            "net": 20,
+            "adjustedNet": 20
+          },
+          "rankShiftGrossToNet": -4,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": -4
+        },
+        "couple_2ch_1earner": {
+          "gross": 31380.0,
+          "net": 23762.96,
+          "adjustedNet": 30387.42,
+          "incomeTax": 6168.34,
+          "socialSecurity": 6119.1,
+          "familyAllowances": 4670.4,
+          "effectiveDeductionPct": 24.3,
+          "takeHomePct": 75.7,
+          "ranks": {
+            "gross": 16,
+            "net": 20,
+            "adjustedNet": 17
+          },
+          "rankShiftGrossToNet": -4,
+          "rankShiftNetToAdjusted": 3,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_2earners": {
+          "gross": 62760.0,
+          "net": 41125.13,
+          "adjustedNet": 52589.68,
+          "incomeTax": 12336.67,
+          "socialSecurity": 12238.2,
+          "familyAllowances": 2940.0,
+          "effectiveDeductionPct": 34.5,
+          "takeHomePct": 65.5,
+          "ranks": {
+            "gross": 16,
+            "net": 21,
+            "adjustedNet": 20
+          },
+          "rankShiftGrossToNet": -5,
+          "rankShiftNetToAdjusted": 1,
+          "rankShiftGrossToAdjusted": -4
+        }
+      }
+    },
+    {
+      "code": "RO",
+      "iso2": "ro",
+      "name": "Romania",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/ro.svg",
+      "priceLevelIndex": 57.4,
+      "profiles": {
+        "single_100": {
+          "gross": 23722.04,
+          "net": 13877.39,
+          "adjustedNet": 24176.64,
+          "incomeTax": 1541.93,
+          "socialSecurity": 8302.71,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 41.5,
+          "takeHomePct": 58.5,
+          "ranks": {
+            "gross": 25,
+            "net": 27,
+            "adjustedNet": 23
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 4,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_nch_100_100": {
+          "gross": 47444.07,
+          "net": 27754.78,
+          "adjustedNet": 48353.28,
+          "incomeTax": 3083.86,
+          "socialSecurity": 16605.43,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 41.5,
+          "takeHomePct": 58.5,
+          "ranks": {
+            "gross": 25,
+            "net": 27,
+            "adjustedNet": 23
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 4,
+          "rankShiftGrossToAdjusted": 2
+        },
+        "couple_nch_100_33": {
+          "gross": 31550.31,
+          "net": 18649.7,
+          "adjustedNet": 32490.77,
+          "incomeTax": 1858.0,
+          "socialSecurity": 11042.61,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 40.9,
+          "takeHomePct": 59.1,
+          "ranks": {
+            "gross": 25,
+            "net": 27,
+            "adjustedNet": 25
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_1earner": {
+          "gross": 23722.04,
+          "net": 15291.0,
+          "adjustedNet": 26639.37,
+          "incomeTax": 1518.13,
+          "socialSecurity": 8302.71,
+          "familyAllowances": 1389.81,
+          "effectiveDeductionPct": 35.5,
+          "takeHomePct": 64.5,
+          "ranks": {
+            "gross": 25,
+            "net": 27,
+            "adjustedNet": 25
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_2earners": {
+          "gross": 47444.07,
+          "net": 29192.19,
+          "adjustedNet": 50857.47,
+          "incomeTax": 3036.27,
+          "socialSecurity": 16605.43,
+          "familyAllowances": 1389.81,
+          "effectiveDeductionPct": 38.5,
+          "takeHomePct": 61.5,
+          "ranks": {
+            "gross": 25,
+            "net": 27,
+            "adjustedNet": 23
+          },
+          "rankShiftGrossToNet": -2,
+          "rankShiftNetToAdjusted": 4,
+          "rankShiftGrossToAdjusted": 2
+        }
+      }
+    },
+    {
+      "code": "EE",
+      "iso2": "ee",
+      "name": "Estonia",
+      "region": "Northern",
+      "flag": "assets/flags/ee.svg",
+      "priceLevelIndex": 96.5,
+      "profiles": {
+        "single_100": {
+          "gross": 29364.0,
+          "net": 22537.46,
+          "adjustedNet": 23354.88,
+          "incomeTax": 6356.72,
+          "socialSecurity": 469.82,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.2,
+          "takeHomePct": 76.8,
+          "ranks": {
+            "gross": 18,
+            "net": 16,
+            "adjustedNet": 24
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -8,
+          "rankShiftGrossToAdjusted": -6
+        },
+        "couple_nch_100_100": {
+          "gross": 58728.0,
+          "net": 45074.91,
+          "adjustedNet": 46709.75,
+          "incomeTax": 12713.44,
+          "socialSecurity": 939.65,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.2,
+          "takeHomePct": 76.8,
+          "ranks": {
+            "gross": 18,
+            "net": 16,
+            "adjustedNet": 24
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -8,
+          "rankShiftGrossToAdjusted": -6
+        },
+        "couple_nch_100_33": {
+          "gross": 39054.12,
+          "net": 31701.38,
+          "adjustedNet": 32851.17,
+          "incomeTax": 6727.88,
+          "socialSecurity": 624.87,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 18.8,
+          "takeHomePct": 81.2,
+          "ranks": {
+            "gross": 18,
+            "net": 16,
+            "adjustedNet": 23
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -7,
+          "rankShiftGrossToAdjusted": -5
+        },
+        "couple_2ch_1earner": {
+          "gross": 29364.0,
+          "net": 24457.46,
+          "adjustedNet": 25344.52,
+          "incomeTax": 6356.72,
+          "socialSecurity": 469.82,
+          "familyAllowances": 1920.0,
+          "effectiveDeductionPct": 16.7,
+          "takeHomePct": 83.3,
+          "ranks": {
+            "gross": 18,
+            "net": 18,
+            "adjustedNet": 27
+          },
+          "rankShiftGrossToNet": 0,
+          "rankShiftNetToAdjusted": -9,
+          "rankShiftGrossToAdjusted": -9
+        },
+        "couple_2ch_2earners": {
+          "gross": 58728.0,
+          "net": 46994.91,
+          "adjustedNet": 48699.39,
+          "incomeTax": 12713.44,
+          "socialSecurity": 939.65,
+          "familyAllowances": 1920.0,
+          "effectiveDeductionPct": 20.0,
+          "takeHomePct": 80.0,
+          "ranks": {
+            "gross": 18,
+            "net": 16,
+            "adjustedNet": 26
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -10,
+          "rankShiftGrossToAdjusted": -8
+        }
+      }
+    },
+    {
+      "code": "HR",
+      "iso2": "hr",
+      "name": "Croatia",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/hr.svg",
+      "priceLevelIndex": 73.3,
+      "profiles": {
+        "single_100": {
+          "gross": 24612.0,
+          "net": 16891.93,
+          "adjustedNet": 23044.92,
+          "incomeTax": 2797.67,
+          "socialSecurity": 4922.4,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 31.4,
+          "takeHomePct": 68.6,
+          "ranks": {
+            "gross": 23,
+            "net": 24,
+            "adjustedNet": 25
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_nch_100_100": {
+          "gross": 49224.0,
+          "net": 33783.86,
+          "adjustedNet": 46089.85,
+          "incomeTax": 5595.34,
+          "socialSecurity": 9844.8,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 31.4,
+          "takeHomePct": 68.6,
+          "ranks": {
+            "gross": 23,
+            "net": 24,
+            "adjustedNet": 25
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_nch_100_33": {
+          "gross": 32733.96,
+          "net": 23914.11,
+          "adjustedNet": 32624.98,
+          "incomeTax": 2797.67,
+          "socialSecurity": 6022.18,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 26.9,
+          "takeHomePct": 73.1,
+          "ranks": {
+            "gross": 23,
+            "net": 24,
+            "adjustedNet": 24
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 0,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_1earner": {
+          "gross": 24612.0,
+          "net": 20587.2,
+          "adjustedNet": 28086.22,
+          "incomeTax": 55.91,
+          "socialSecurity": 4922.4,
+          "familyAllowances": 953.51,
+          "effectiveDeductionPct": 16.4,
+          "takeHomePct": 83.6,
+          "ranks": {
+            "gross": 23,
+            "net": 24,
+            "adjustedNet": 22
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": 2,
+          "rankShiftGrossToAdjusted": 1
+        },
+        "couple_2ch_2earners": {
+          "gross": 49224.0,
+          "net": 35719.22,
+          "adjustedNet": 48730.18,
+          "incomeTax": 3659.98,
+          "socialSecurity": 9844.8,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 27.4,
+          "takeHomePct": 72.6,
+          "ranks": {
+            "gross": 23,
+            "net": 24,
+            "adjustedNet": 25
+          },
+          "rankShiftGrossToNet": -1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": -2
+        }
+      }
+    },
+    {
+      "code": "HU",
+      "iso2": "hu",
+      "name": "Hungary",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/hu.svg",
+      "priceLevelIndex": 68.3,
+      "profiles": {
+        "single_100": {
+          "gross": 23206.0,
+          "net": 15431.99,
+          "adjustedNet": 22594.42,
+          "incomeTax": 3480.9,
+          "socialSecurity": 4293.11,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 33.5,
+          "takeHomePct": 66.5,
+          "ranks": {
+            "gross": 26,
+            "net": 25,
+            "adjustedNet": 26
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_nch_100_100": {
+          "gross": 46412.01,
+          "net": 30863.98,
+          "adjustedNet": 45188.84,
+          "incomeTax": 6961.8,
+          "socialSecurity": 8586.22,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 33.5,
+          "takeHomePct": 66.5,
+          "ranks": {
+            "gross": 26,
+            "net": 25,
+            "adjustedNet": 26
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_nch_100_33": {
+          "gross": 30863.98,
+          "net": 20524.55,
+          "adjustedNet": 30050.59,
+          "incomeTax": 4629.6,
+          "socialSecurity": 5709.84,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 33.5,
+          "takeHomePct": 66.5,
+          "ranks": {
+            "gross": 26,
+            "net": 25,
+            "adjustedNet": 27
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": -1
+        },
+        "couple_2ch_1earner": {
+          "gross": 23206.0,
+          "net": 17441.16,
+          "adjustedNet": 25536.11,
+          "incomeTax": 2274.2,
+          "socialSecurity": 4293.11,
+          "familyAllowances": 802.47,
+          "effectiveDeductionPct": 24.8,
+          "takeHomePct": 75.2,
+          "ranks": {
+            "gross": 26,
+            "net": 25,
+            "adjustedNet": 26
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_2earners": {
+          "gross": 46412.01,
+          "net": 32873.16,
+          "adjustedNet": 48130.54,
+          "incomeTax": 5755.1,
+          "socialSecurity": 8586.22,
+          "familyAllowances": 802.47,
+          "effectiveDeductionPct": 29.2,
+          "takeHomePct": 70.8,
+          "ranks": {
+            "gross": 26,
+            "net": 25,
+            "adjustedNet": 27
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": -1
+        }
+      }
+    },
+    {
+      "code": "SK",
+      "iso2": "sk",
+      "name": "Slovakia",
+      "region": "Central & Eastern",
+      "flag": "assets/flags/sk.svg",
+      "priceLevelIndex": 81.1,
+      "profiles": {
+        "single_100": {
+          "gross": 24240.0,
+          "net": 18096.61,
+          "adjustedNet": 22313.95,
+          "incomeTax": 2895.23,
+          "socialSecurity": 3248.16,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 25.3,
+          "takeHomePct": 74.7,
+          "ranks": {
+            "gross": 24,
+            "net": 23,
+            "adjustedNet": 27
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -4,
+          "rankShiftGrossToAdjusted": -3
+        },
+        "couple_nch_100_100": {
+          "gross": 48480.0,
+          "net": 36193.22,
+          "adjustedNet": 44627.89,
+          "incomeTax": 5790.46,
+          "socialSecurity": 6496.32,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 25.3,
+          "takeHomePct": 74.7,
+          "ranks": {
+            "gross": 24,
+            "net": 23,
+            "adjustedNet": 27
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -4,
+          "rankShiftGrossToAdjusted": -3
+        },
+        "couple_nch_100_33": {
+          "gross": 32239.2,
+          "net": 24800.95,
+          "adjustedNet": 30580.7,
+          "incomeTax": 3118.2,
+          "socialSecurity": 4320.05,
+          "familyAllowances": 0.0,
+          "effectiveDeductionPct": 23.1,
+          "takeHomePct": 76.9,
+          "ranks": {
+            "gross": 24,
+            "net": 23,
+            "adjustedNet": 26
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -3,
+          "rankShiftGrossToAdjusted": -2
+        },
+        "couple_2ch_1earner": {
+          "gross": 24240.0,
+          "net": 22046.61,
+          "adjustedNet": 27184.48,
+          "incomeTax": 495.23,
+          "socialSecurity": 3248.16,
+          "familyAllowances": 1550.0,
+          "effectiveDeductionPct": 9.0,
+          "takeHomePct": 91.0,
+          "ranks": {
+            "gross": 24,
+            "net": 22,
+            "adjustedNet": 24
+          },
+          "rankShiftGrossToNet": 2,
+          "rankShiftNetToAdjusted": -2,
+          "rankShiftGrossToAdjusted": 0
+        },
+        "couple_2ch_2earners": {
+          "gross": 48480.0,
+          "net": 40143.22,
+          "adjustedNet": 49498.42,
+          "incomeTax": 3390.46,
+          "socialSecurity": 6496.32,
+          "familyAllowances": 1550.0,
+          "effectiveDeductionPct": 17.2,
+          "takeHomePct": 82.8,
+          "ranks": {
+            "gross": 24,
+            "net": 23,
+            "adjustedNet": 24
+          },
+          "rankShiftGrossToNet": 1,
+          "rankShiftNetToAdjusted": -1,
+          "rankShiftGrossToAdjusted": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (scripts/fetch-eurostat.py)
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors
+.zed/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI assistants (local config & state)
+.claude/
+CLAUDE.local.md
+.cursor/
+.cursorrules
+.agent/
+.agents/
+.gemini/
+.antigravity/
