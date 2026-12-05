@@ -14,7 +14,9 @@
   </script>
   <title>EU Salaries (2025) — Gross, Net &amp; Price-Adjusted Pay Across the EU-27</title>
   <meta name="description" content="Comparison of 2025 Eurostat gross salaries, net take-home pay, and 2024 price-adjusted purchasing power across all 27 European Union member states.">
-  <link rel="icon" type="image/svg+xml" href="assets/flags/eu.svg">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="data/eu-salaries.json" as="fetch" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +96,7 @@
             <span class="control-label" id="metrics-group-label">Series</span>
             <span class="sort-indicator" id="sort-indicator" aria-live="polite">Ranked by Price-Adjusted Net</span>
           </div>
-          <div class="metric-toggles" role="group" aria-labelledby="metrics-group-label">
+          <fieldset class="metric-toggles" aria-labelledby="metrics-group-label">
             <button type="button" class="metric-toggle metric-toggle--gross" data-metric="gross" aria-pressed="true">
               <span class="swatch swatch--gross" aria-hidden="true"></span>
               <span class="metric-toggle-text">Gross salary</span>
@@ -116,7 +118,7 @@
                 <path d="M3.5 8.5 6.5 11.5 12.5 4.5"/>
               </svg>
             </button>
-          </div>
+          </fieldset>
         </div>
 
         <div class="control-group control-group--profile">
@@ -140,10 +142,10 @@
           <div class="utility-pair">
             <div>
               <span class="control-label" id="period-group-label">Period</span>
-              <div class="segmented segmented--compact" role="group" aria-labelledby="period-group-label">
+              <fieldset class="segmented segmented--compact" aria-labelledby="period-group-label">
                 <button type="button" class="seg-btn" data-period="annual" aria-pressed="true">Annual</button>
                 <button type="button" class="seg-btn" data-period="monthly" aria-pressed="false">Monthly</button>
-              </div>
+              </fieldset>
             </div>
 
             <div class="country-search-wrap">
@@ -230,10 +232,10 @@
           </p>
         </div>
 
-        <div class="segmented segmented--compact" role="group" aria-label="Rank shift view">
+        <fieldset class="segmented segmented--compact" aria-label="Rank shift view">
           <button type="button" class="seg-btn" data-movers-mode="diverging" aria-pressed="true">Net &rarr; Adjusted</button>
           <button type="button" class="seg-btn" data-movers-mode="slope" aria-pressed="false">3-Stage Slope</button>
-        </div>
+        </fieldset>
       </div>
 
       <figure class="chart-figure">
@@ -251,10 +253,10 @@
           </p>
         </div>
 
-        <div class="segmented segmented--compact" role="group" aria-label="Scatter chart axes">
+        <fieldset class="segmented segmented--compact" aria-label="Scatter chart axes">
           <button type="button" class="seg-btn" data-landscape-mode="deduction" aria-pressed="true">Deductions vs. Prices</button>
           <button type="button" class="seg-btn" data-landscape-mode="purchasing" aria-pressed="false">Net Pay vs. Prices</button>
-        </div>
+        </fieldset>
       </div>
 
       <figure class="chart-figure">
@@ -302,5 +304,6 @@
 
   <script src="assets/vendor/d3.v7.min.js" defer></script>
   <script type="module" src="js/app.js"></script>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "152909d123c3461f9107fc7ba519b0d8"}'></script>
 </body>
 </html>

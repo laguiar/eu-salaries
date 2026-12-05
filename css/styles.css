@@ -331,6 +331,13 @@ select {
   color: inherit;
 }
 
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
 code {
   font-family: var(--font-mono);
   font-size: 0.875em;
