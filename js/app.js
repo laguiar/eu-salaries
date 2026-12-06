@@ -68,43 +68,6 @@ function initThemeToggle() {
   });
 }
 
-function updateLeadLedger(data, state) {
-  const pid = state.profileId;
-  const countries = data.countries;
-
-  function spreadFor(metric) {
-    let top = countries[0];
-    let bot = countries[0];
-    for (const c of countries) {
-      if (c.profiles[pid][metric] > top.profiles[pid][metric]) top = c;
-      if (c.profiles[pid][metric] < bot.profiles[pid][metric]) bot = c;
-    }
-    const ratio = top.profiles[pid][metric] / bot.profiles[pid][metric];
-    return { ratio: `${ratio.toFixed(1)}×`, ends: `${top.name} vs. ${bot.name}` };
-  }
-
-  const g = spreadFor("gross");
-  const n = spreadFor("net");
-  const a = spreadFor("adjustedNet");
-
-  document.getElementById("ledger-gross-gap").textContent = g.ratio;
-  document.getElementById("ledger-gross-ends").textContent = g.ends;
-  document.getElementById("ledger-net-gap").textContent = n.ratio;
-  document.getElementById("ledger-net-ends").textContent = n.ends;
-  document.getElementById("ledger-adj-gap").textContent = a.ratio;
-  document.getElementById("ledger-adj-ends").textContent = a.ends;
-
-  const profileDef = data.meta.profiles.find((p) => p.id === pid);
-  const summaryEl = document.getElementById("lead-summary");
-  if (pid === "single_100") {
-    summaryEl.textContent = `Across the 27 EU member states, gross average pay spans a ${g.ratio} gap (${g.ends}). After income taxes, social contributions, and local living costs, that spread narrows to ${a.ratio}.`;
-  } else if (profileDef.hasChildren) {
-    summaryEl.textContent = `For a ${profileDef.label.toLowerCase()}, gross earnings span a ${g.ratio} gap (${g.ends}). After taxes, social contributions, family cash allowances, and local living costs, the purchasing-power spread narrows to ${a.ratio}.`;
-  } else {
-    summaryEl.textContent = `For a ${profileDef.label.toLowerCase()}, combined gross earnings span a ${g.ratio} gap (${g.ends}). After income taxes, social contributions, and local living costs, the purchasing-power spread narrows to ${a.ratio}.`;
-  }
-}
-
 function updateDataTable(data, state) {
   const tbody = document.getElementById("data-table-body");
   const caption = document.getElementById("data-table-caption");
@@ -399,7 +362,6 @@ async function init() {
   landscapeChart = createLandscapeChart(document.getElementById("landscape-chart"), callbacks);
 
   function renderAll(options = {}) {
-    updateLeadLedger(data, state);
     updateControlUI(data, state);
     updateInspector(data, state);
     updateDataTable(data, state);
