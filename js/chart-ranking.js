@@ -1,54 +1,81 @@
 // Hero 27-Country Animated Horizontal Bar Ranking Chart (D3 v7)
 
 import {
-  formatEuro,
-  formatAxisEuro,
-  scaleAmount,
-  getActiveSortMetric,
-  getEnabledMetrics,
-  getDuration,
-  METRIC_INFO,
   buildCountryTooltipHtml,
+  formatAxisEuro,
+  formatEuro,
+  getActiveSortMetric,
+  getDuration,
+  getEnabledMetrics,
+  METRIC_INFO,
+  scaleAmount,
 } from "./format.js";
 
-const ROW_HEIGHT = 46;
+const ROW_HEIGHT_DESKTOP = 46;
+const ROW_HEIGHT_MOBILE = 64;
 const FLAG_W = 24;
 const FLAG_H = 16;
 
-function computeSlotGeometry(enabledMetrics, activeMetric) {
+function computeSlotGeometry(enabledMetrics, activeMetric, isNarrow = false) {
   const count = enabledMetrics.length;
+  const fallbackY = isNarrow ? 38 : 18;
   const slots = {
-    gross: { y: 18, h: 0, visible: false, opacity: 0, isLeading: false },
-    net: { y: 18, h: 0, visible: false, opacity: 0, isLeading: false },
-    adjustedNet: { y: 18, h: 0, visible: false, opacity: 0, isLeading: false },
+    gross: { y: fallbackY, h: 0, visible: false, opacity: 0, isLeading: false },
+    net: { y: fallbackY, h: 0, visible: false, opacity: 0, isLeading: false },
+    adjustedNet: { y: fallbackY, h: 0, visible: false, opacity: 0, isLeading: false },
   };
 
   const supportOpacity = (key) => (key === "gross" ? 0.42 : 0.34);
 
   if (count === 3) {
-    slots.gross = { y: 7, h: 6.5, visible: true, opacity: supportOpacity("gross"), isLeading: false };
-    slots.net = { y: 15.5, h: 7, visible: true, opacity: supportOpacity("net"), isLeading: false };
-    slots.adjustedNet = { y: 25, h: 13, visible: true, opacity: 1, isLeading: true };
+    if (isNarrow) {
+      slots.gross = { y: 28, h: 6, visible: true, opacity: supportOpacity("gross"), isLeading: false };
+      slots.net = { y: 36, h: 6.5, visible: true, opacity: supportOpacity("net"), isLeading: false };
+      slots.adjustedNet = { y: 44.5, h: 11.5, visible: true, opacity: 1, isLeading: true };
+    } else {
+      slots.gross = { y: 7, h: 6.5, visible: true, opacity: supportOpacity("gross"), isLeading: false };
+      slots.net = { y: 15.5, h: 7, visible: true, opacity: supportOpacity("net"), isLeading: false };
+      slots.adjustedNet = { y: 25, h: 13, visible: true, opacity: 1, isLeading: true };
+    }
   } else if (count === 2) {
     const [first, second] = enabledMetrics;
     const firstLeads = first === activeMetric;
-    slots[first] = {
-      y: firstLeads ? 9.5 : 10,
-      h: firstLeads ? 15 : 8,
-      visible: true,
-      opacity: firstLeads ? 1 : supportOpacity(first),
-      isLeading: firstLeads,
-    };
-    slots[second] = {
-      y: firstLeads ? 27 : 20.5,
-      h: firstLeads ? 8 : 15,
-      visible: true,
-      opacity: firstLeads ? supportOpacity(second) : 1,
-      isLeading: !firstLeads,
-    };
+    if (isNarrow) {
+      slots[first] = {
+        y: firstLeads ? 29 : 30,
+        h: firstLeads ? 13 : 7,
+        visible: true,
+        opacity: firstLeads ? 1 : supportOpacity(first),
+        isLeading: firstLeads,
+      };
+      slots[second] = {
+        y: firstLeads ? 45 : 39.5,
+        h: firstLeads ? 7 : 13,
+        visible: true,
+        opacity: firstLeads ? supportOpacity(second) : 1,
+        isLeading: !firstLeads,
+      };
+    } else {
+      slots[first] = {
+        y: firstLeads ? 9.5 : 10,
+        h: firstLeads ? 15 : 8,
+        visible: true,
+        opacity: firstLeads ? 1 : supportOpacity(first),
+        isLeading: firstLeads,
+      };
+      slots[second] = {
+        y: firstLeads ? 27 : 20.5,
+        h: firstLeads ? 8 : 15,
+        visible: true,
+        opacity: firstLeads ? supportOpacity(second) : 1,
+        isLeading: !firstLeads,
+      };
+    }
   } else if (count === 1) {
     const solo = enabledMetrics[0];
-    slots[solo] = { y: 12.5, h: 21, visible: true, opacity: 1, isLeading: true };
+    slots[solo] = isNarrow
+      ? { y: 32, h: 18, visible: true, opacity: 1, isLeading: true }
+      : { y: 12.5, h: 21, visible: true, opacity: 1, isLeading: true };
   }
 
   return slots;
@@ -70,7 +97,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
   const rowsG = rootG.append("g").attr("class", "rows-layer");
   const euG = rootG.append("g").attr("class", "eu-avg-layer").style("pointer-events", "none");
 
-  euG.append("line").attr("class", "eu-avg-line");
+  euG.append("path").attr("class", "eu-avg-line").attr("fill", "none");
   const euPillG = euG.append("g").attr("class", "eu-avg-pill");
   euPillG.append("rect").attr("class", "eu-avg-pill-bg").attr("rx", 4);
   euPillG.append("text").attr("class", "eu-avg-label").attr("text-anchor", "middle");
@@ -98,17 +125,18 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
   function update(data, state, options = {}) {
     const { instant = false } = options;
     const width = Math.max(300, Math.floor(containerEl.getBoundingClientRect().width || 960));
-    const isNarrow = width < 540;
-    const isMedium = width >= 540 && width < 760;
+    const isNarrow = width < 580;
+    const isMedium = width >= 580 && width < 760;
+    const rowHeight = isNarrow ? ROW_HEIGHT_MOBILE : ROW_HEIGHT_DESKTOP;
 
     const margin = isNarrow
-      ? { top: 48, right: 70, bottom: 28, left: 124 }
+      ? { top: 48, right: 8, bottom: 28, left: 8 }
       : isMedium
       ? { top: 48, right: 126, bottom: 30, left: 164 }
       : { top: 48, right: 152, bottom: 30, left: 196 };
 
-    const innerW = Math.max(100, width - margin.left - margin.right);
-    const innerH = data.countries.length * ROW_HEIGHT;
+    const innerW = Math.max(160, width - margin.left - margin.right);
+    const innerH = data.countries.length * rowHeight;
     const totalH = innerH + margin.top + margin.bottom;
 
     svg.attr("viewBox", `0 0 ${width} ${totalH}`).attr("width", width).attr("height", totalH);
@@ -118,7 +146,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
 
     const enabledMetrics = getEnabledMetrics(state.enabled);
     const activeMetric = getActiveSortMetric(state.enabled);
-    const slots = computeSlotGeometry(enabledMetrics, activeMetric);
+    const slots = computeSlotGeometry(enabledMetrics, activeMetric, isNarrow);
     const duration = instant || !initialized ? 0 : getDuration(650);
     const ease = d3.easeCubicOut;
 
@@ -145,11 +173,10 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
       if (v > maxVal) maxVal = v;
     }
 
-    const tickCount = Math.max(2, Math.min(6, Math.floor(innerW / 64)));
+    const tickCount = Math.max(3, Math.min(6, Math.floor(innerW / 68)));
     const x = d3
       .scaleLinear()
-      .domain([0, maxVal * 1.05])
-      .nice(tickCount)
+      .domain([0, maxVal * 1.04])
       .range([0, innerW]);
 
     const ticks = x.ticks(tickCount);
@@ -213,9 +240,19 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
       .tickPadding(10)
       .tickFormat((d) => formatAxisEuro(d, state.period));
 
+    function styleAxisTicks(g) {
+      g.select(".domain").remove();
+      g.selectAll(".tick text").attr("text-anchor", (d) => {
+        if (!isNarrow) return "middle";
+        if (d === 0) return "start";
+        if (x(d) > innerW - 18) return "end";
+        return "middle";
+      });
+    }
+
     if (duration === 0) {
       axisTopG.interrupt().call(xAxisTop).call((g) => {
-        g.select(".domain").remove();
+        styleAxisTicks(g);
         g.selectAll(".tick").attr("opacity", 1);
       });
       axisBottomG
@@ -223,7 +260,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
         .attr("transform", `translate(0, ${innerH})`)
         .call(xAxisBottom)
         .call((g) => {
-          g.select(".domain").remove();
+          styleAxisTicks(g);
           g.selectAll(".tick").attr("opacity", 1);
         });
     } else {
@@ -232,7 +269,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
         .duration(duration)
         .ease(ease)
         .call(xAxisTop)
-        .call((g) => g.select(".domain").remove());
+        .call(styleAxisTicks);
 
       axisBottomG
         .attr("transform", `translate(0, ${innerH})`)
@@ -240,7 +277,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
         .duration(duration)
         .ease(ease)
         .call(xAxisBottom)
-        .call((g) => g.select(".domain").remove());
+        .call(styleAxisTicks);
     }
 
     // EU-27 Average vertical reference line (tracks active ranking metric)
@@ -254,7 +291,19 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
       .ease(ease)
       .attr("transform", `translate(${euX}, 0)`);
 
-    euG.select(".eu-avg-line").attr("y1", -4).attr("y2", innerH + 4);
+    // On mobile stacked rows, segment the dashed reference line across each row's active bar band
+    // so it never collides with country names or salary figures above the bars
+    const visibleSlots = enabledMetrics.map((m) => slots[m]);
+    const bandTop = Math.min(...visibleSlots.map((s) => s.y)) - 2;
+    const bandBottom = Math.max(...visibleSlots.map((s) => s.y + s.h)) + 2;
+
+    const euLinePath = isNarrow
+      ? sorted
+          .map((_, i) => `M 0 ${i * rowHeight + bandTop} V ${i * rowHeight + bandBottom}`)
+          .join(" ")
+      : `M 0 -4 V ${innerH + 4}`;
+
+    euG.select(".eu-avg-line").attr("d", euLinePath);
 
     // Keep EU pill inside horizontal bounds
     const pillW = Math.max(106, euLabelText.length * 6.9 + 14);
@@ -281,10 +330,9 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
 
     euPillG.select(".eu-avg-label").attr("y", 2.5).text(euLabelText);
 
-    // Determine whether rank-shift badge applies
+    // Determine whether rank-shift badge applies (fits on mobile too with stacked rows)
     const showShift =
-      !isNarrow &&
-      (activeMetric === "adjustedNet" || (activeMetric === "net" && state.enabled.gross));
+      activeMetric === "adjustedNet" || (activeMetric === "net" && state.enabled.gross);
 
     // Bind 27 country rows by immutable geo code
     const rows = rowsG.selectAll("g.country-row").data(sorted, (d) => d.code);
@@ -295,27 +343,27 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
       .attr("class", "country-row")
       .attr("tabindex", 0)
       .attr("role", "button")
-      .attr("transform", (_, i) => `translate(0, ${i * ROW_HEIGHT})`);
+      .attr("transform", (_, i) => `translate(0, ${i * rowHeight})`);
 
     rowsEnter
       .append("rect")
       .attr("class", "row-bg")
       .attr("rx", 6)
       .attr("y", 1)
-      .attr("height", ROW_HEIGHT - 2);
+      .attr("height", rowHeight - 2);
 
     rowsEnter
       .append("line")
       .attr("class", "row-sep")
-      .attr("y1", ROW_HEIGHT)
-      .attr("y2", ROW_HEIGHT)
+      .attr("y1", rowHeight)
+      .attr("y2", rowHeight)
       .style("stroke", "var(--gridline)")
       .style("stroke-width", 0.75);
 
     rowsEnter
       .append("text")
       .attr("class", "row-rank")
-      .attr("y", ROW_HEIGHT / 2 + 4)
+      .attr("y", isNarrow ? 19 : rowHeight / 2 + 4)
       .attr("text-anchor", "end");
 
     const flagG = rowsEnter.append("g").attr("class", "flag-group");
@@ -338,7 +386,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
     rowsEnter
       .append("text")
       .attr("class", "row-name")
-      .attr("y", ROW_HEIGHT / 2 + 4.5);
+      .attr("y", isNarrow ? 19.5 : rowHeight / 2 + 4.5);
 
     // 3 Sub-bars: Gross (outlined), Net (solid cobalt), Price-Adjusted Net (solid terracotta + diamond)
     rowsEnter
@@ -375,11 +423,11 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
       .style("stroke", "var(--bg)")
       .style("stroke-width", 1.25);
 
-    // Right-gutter active value + rank-shift pill
+    // Right-gutter (or stacked header-right on mobile) active value + rank-shift pill
     rowsEnter
       .append("text")
       .attr("class", "row-value")
-      .attr("y", ROW_HEIGHT / 2 + 4.5)
+      .attr("y", isNarrow ? 19.5 : rowHeight / 2 + 4.5)
       .attr("text-anchor", "end");
 
     const deltaG = rowsEnter.append("g").attr("class", "delta-pill");
@@ -427,42 +475,49 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
         }
       });
 
-    // Update layout coordinates for responsive gutters
-    const rankX = -margin.left + (isNarrow ? 18 : 26);
-    const flagX = -margin.left + (isNarrow ? 25 : 36);
-    const nameX = flagX + FLAG_W + (isNarrow ? 6 : 10);
-    const valueX = innerW + (isNarrow ? 62 : showShift ? 80 : 88);
-    const deltaX = innerW + (isMedium ? 104 : 118);
+    // Update layout coordinates for responsive gutters vs. stacked mobile rows
+    const rankX = isNarrow ? 18 : -margin.left + 26;
+    const flagX = isNarrow ? 26 : -margin.left + 36;
+    const nameX = flagX + FLAG_W + (isNarrow ? 8 : 10);
+    const deltaPillWidth = isNarrow ? 38 : isMedium ? 40 : 48;
+    const deltaX = isNarrow
+      ? innerW - deltaPillWidth / 2
+      : innerW + (isMedium ? 104 : 118);
+    const valueX = isNarrow
+      ? showShift
+        ? innerW - deltaPillWidth - 8
+        : innerW
+      : innerW + (showShift ? 80 : 88);
 
     rowsMerge
       .select(".row-bg")
       .attr("x", -margin.left + 2)
-      .attr("width", width - 4);
+      .attr("width", width - 4)
+      .attr("height", rowHeight - 2);
 
     rowsMerge
       .select(".row-sep")
-      .attr("x1", -margin.left + 8)
-      .attr("x2", innerW + margin.right - 8);
+      .attr("x1", -margin.left + (isNarrow ? 4 : 8))
+      .attr("x2", innerW + margin.right - (isNarrow ? 4 : 8))
+      .attr("y1", rowHeight)
+      .attr("y2", rowHeight);
 
     rowsMerge
       .select(".row-rank")
       .attr("x", rankX)
+      .attr("y", isNarrow ? 19 : rowHeight / 2 + 4)
       .text((_, i) => i + 1);
 
     rowsMerge
       .select(".flag-group")
-      .attr("transform", `translate(${flagX}, ${(ROW_HEIGHT - FLAG_H) / 2})`);
+      .attr("transform", `translate(${flagX}, ${isNarrow ? 7 : (rowHeight - FLAG_H) / 2})`);
 
     rowsMerge
       .select(".row-name")
       .attr("x", nameX)
-      .style("font-size", isNarrow ? "11.5px" : "13.5px")
-      .text((d) => {
-        if (isNarrow && d.name.length > 10) {
-          return d.name === "Netherlands" ? "Netherl." : d.name === "Luxembourg" ? "Luxemb." : d.name;
-        }
-        return d.name;
-      });
+      .attr("y", isNarrow ? 19.5 : rowHeight / 2 + 4.5)
+      .style("font-size", isNarrow ? "13px" : "13.5px")
+      .text((d) => d.name);
 
     // Smoothly glide each country row to its new ranked Y coordinate
     rowsMerge
@@ -470,7 +525,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
       .duration(duration)
       .delay((_, i) => (duration > 0 ? Math.min(i * 8, 180) : 0))
       .ease(ease)
-      .attr("transform", (_, i) => `translate(0, ${i * ROW_HEIGHT})`);
+      .attr("transform", (_, i) => `translate(0, ${i * rowHeight})`);
 
     // Animate Gross bar
     rowsMerge
@@ -535,6 +590,7 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
     const valSel = rowsMerge
       .select(".row-value")
       .attr("x", valueX)
+      .attr("y", isNarrow ? 19.5 : rowHeight / 2 + 4.5)
       .style("fill", (d) =>
         state.selectedCountry === d.code ? METRIC_INFO[activeMetric].colorVar : "var(--ink)"
       );
@@ -567,14 +623,14 @@ export function createRankingChart(containerEl, { tooltip, onSelectCountry, onHo
     deltaSel
       .transition("delta-fade")
       .duration(duration * 0.7)
-      .attr("transform", `translate(${deltaX}, ${ROW_HEIGHT / 2})`)
+      .attr("transform", `translate(${deltaX}, ${isNarrow ? 15 : rowHeight / 2})`)
       .attr("opacity", showShift ? 1 : 0);
 
     deltaSel.each(function (d) {
       const p = d.profiles[state.profileId];
       const shift = activeMetric === "adjustedNet" ? p.rankShiftNetToAdjusted : p.rankShiftGrossToNet;
       const g = d3.select(this);
-      const pillWidth = isMedium ? 40 : 48;
+      const pillWidth = deltaPillWidth;
 
       let bg = "var(--neutral-bg)";
       let fg = "var(--ink-faint)";
